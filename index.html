@@ -851,21 +851,24 @@
     .step-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       text-decoration: none;
-      transition: gap 0.2s ease;
+      transition: gap 0.2s ease, background 0.2s;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid currentColor;
     }
-    .step-link:hover { gap: 10px; }
+    .step-link:hover { gap: 12px; background: rgba(0,0,0,0.04); }
 
     /* Browser mockup */
     .mock-browser {
       background: white;
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.1);
       overflow: hidden;
-      border: 1px solid #ebebeb;
+      border: 2px solid #d8d8d8;
       opacity: 0;
       transform: translateY(40px) scale(0.97);
       transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease;
@@ -1018,8 +1021,9 @@
     }
     .stat-banner {
         background: white;
-        border-radius: 32px;
+        border-radius: 16px;
         box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        border: 2px solid #e8e8e8;
         display: grid;
         grid-template-columns: 1fr 1px 1fr;
         overflow: hidden;
@@ -1319,7 +1323,8 @@
       background: white;
       color: var(--vibrant-orange);
       padding: 13px 26px;
-      border-radius: 12px;
+      border-radius: 8px;
+      border: 2.5px solid white;
       font-weight: 800;
       text-decoration: none;
       font-size: 0.9rem;
@@ -1327,16 +1332,16 @@
     }
     .cta-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
     .cta-btn-ghost {
-      border: 2px solid rgba(255,255,255,0.3);
+      border: 2.5px solid rgba(255,255,255,0.55);
       color: white;
       padding: 13px 26px;
-      border-radius: 12px;
+      border-radius: 8px;
       font-weight: 700;
       text-decoration: none;
       font-size: 0.9rem;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .cta-btn-ghost:hover { border-color: rgba(255,255,255,0.6); }
+    .cta-btn-ghost:hover { border-color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.08); }
     .cta-card-wrap {
       background: white;
       border-radius: 20px;
