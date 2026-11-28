@@ -137,7 +137,7 @@
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-radius: 20px;
-        border: 1px solid rgba(255,255,255,0.9);
+        border: 2px solid rgba(0,0,0,0.1);
         box-shadow: 0 4px 24px rgba(0,0,0,0.08);
         padding: 10px 22px;
         transition: box-shadow 0.3s ease;
@@ -312,7 +312,6 @@
       padding: 130px 20px 80px;
       color: white;
       position: relative;
-      /* The requested rounded corners */
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
       box-shadow: none;
@@ -440,13 +439,14 @@
     .btn-main {
         background: white;
         color: var(--vibrant-orange);
-        padding: 18px 40px;
-        border-radius: 16px;
+        padding: 17px 38px;
+        border-radius: 50px;
+        border: 3px solid white;
         font-weight: 800;
         text-decoration: none;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         transition: all 0.3s ease;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.14);
         animation: btnRing 2.2s ease-out 2.8s infinite;
         position: relative;
         display: inline-flex;
@@ -467,21 +467,20 @@
     .btn-main:hover .btn-arrow { animation: none; transform: translateX(4px); }
 
     .btn-outline {
-        background: rgba(255,255,255,0.1);
-        backdrop-filter: blur(10px);
-        border: 2px solid rgba(255,255,255,0.4);
+        background: transparent;
+        border: 3px solid white;
         color: white;
-        padding: 18px 36px;
-        border-radius: 16px;
+        padding: 17px 36px;
+        border-radius: 50px;
         font-weight: 700;
         text-decoration: none;
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         transition: all 0.3s ease;
     }
 
     .btn-outline:hover {
-        background: rgba(255,255,255,0.2);
-        transform: translateY(-4px);
+        background: rgba(255,255,255,0.15);
+        transform: translateY(-3px);
     }
 
     /* --- INFO SECTION --- */
@@ -1090,11 +1089,11 @@
     .mission-band-inner {
         max-width: 820px;
         margin: 0 auto;
-        padding: 56px 60px;
+        padding: 64px 40px;
         text-align: center;
-        background: linear-gradient(135deg, rgba(255,51,153,0.06) 0%, rgba(255,102,51,0.06) 50%, rgba(255,204,51,0.06) 100%);
-        border-radius: 32px;
-        border: 1.5px solid rgba(255,102,51,0.15);
+        background: transparent;
+        border-radius: 0;
+        border: none;
     }
     .mission-accent-line {
         width: 40px;
@@ -1473,7 +1472,6 @@
   </section>
 
   <section class="steps-section">
-    <div class="steps-eyebrow">What you can do</div>
     <h2 class="steps-main-heading">Four ways to find your place</h2>
 
     <!-- Step 01: Extracurriculars - green turtle -->
