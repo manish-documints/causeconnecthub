@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     
 <!-- Google tag (gtag.js) -->
@@ -39,14 +39,14 @@
 
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Manrope', sans-serif;
             background: var(--soft-bg);
             color: var(--text-dark);
             margin: 0;
             padding: 0;
             background-image:
-                linear-gradient(rgba(0,0,0,0.038) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,0,0,0.038) 1px, transparent 1px);
+                linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
             background-size: 32px 32px;
         }
         .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
@@ -481,6 +481,8 @@
         [data-theme="dark"] .orb-3 { background: radial-gradient(ellipse, rgba(200,110,255,0.25) 0%, rgba(160,80,220,0.06) 70%); }
         [data-theme="dark"] .orb-4 { background: radial-gradient(ellipse, rgba(100,90,255,0.20) 0%, rgba(80,70,200,0.05) 70%); }
         [data-theme="dark"] .orb-5 { background: radial-gradient(ellipse, rgba(180,130,255,0.24) 0%, rgba(150,100,230,0.06) 70%); }
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.in-view { opacity: 1; transform: translateY(0); }
 
     </style>
 </head>
@@ -1313,6 +1315,14 @@
                 });
             }
         });
+    </script>
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     </script>
     <script>
         if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
