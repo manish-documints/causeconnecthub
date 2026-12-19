@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate">
+    <title>Cause Connect Hub</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        // Apply dark mode before the page draws
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+    <style>
+        :root {
+            --vibrant-pink: #ff3399;
+            --vibrant-orange: #ff6633;
+            --vibrant-yellow: #ffcc33;
+            --hero-gradient: linear-gradient(135deg, #ff3399 0%, #ff6633 50%, #ffcc33 100%);
+            --soft-bg: #fffcf9;
+            --text-dark: #1a1a1a;
+            --text-muted: #64748b;
+            --primary-purple: #4a0f66;
+            --soft-lavender: #f7f3ff;
+            --pastel-bg: #fdf2f8; 
+            --pastel-border: #f9c7d8; 
+            --aura-color: rgba(255, 51, 153, 0.12);
+        }
+        [data-theme="dark"] {
+            --vibrant-pink: #d03f82;
+            --vibrant-orange: #cf5528;
+            --vibrant-yellow: #c99c28;
+            --hero-gradient: linear-gradient(135deg, #d03f82 0%, #cf5528 50%, #c99c28 100%);
+            --soft-bg: #13111e;
+            --text-dark: #ede9ff;
+            --text-muted: #9896b8;
+            --primary-purple: #c8aaff;
+            --soft-lavender: #1f1b30;
+            --pastel-bg: #1b1728;
+            --pastel-border: #302848;
+            --aura-color: rgba(160, 110, 255, 0.18);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Manrope', sans-serif; margin: 0; color: var(--text-dark); background-color: var(--soft-bg);
+            background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        :root { --ink: #4a0f66; --ink-shadow: #ff6633; --card: #ffffff; --line: #f1e4f6; }
+        [data-theme="dark"] { --ink: #4a3d70; --ink-shadow: rgba(208,63,130,0.55); --card: #1c1929; --line: #2e2848; }
+        [data-theme="dark"] body { background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); }
+
+        .wrap { width: 90%; max-width: 1100px; margin: 0 auto; padding-top: 110px; min-height: 60vh; }
+        .top-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 28px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+        .back-link { color: inherit; text-decoration: none; }
+        .back-link:hover { color: var(--vibrant-pink); }
+
+        .box { background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 34px; }
+        .box h2 { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; margin: 0 0 16px; }
+        .box p { line-height: 1.8; color: var(--text-muted); margin: 0; overflow-wrap: anywhere; }
+
+        .hero { position: relative; padding: 48px; box-shadow: 8px 8px 0 var(--ink-shadow); margin-bottom: 36px; }
+        .share-btn { position: absolute; top: 40px; right: 40px; background: var(--card); color: var(--text-dark); border: 1px solid var(--line); border-radius: 12px; padding: 11px 18px; font: 700 0.82rem 'Manrope', sans-serif; cursor: pointer; }
+        .hero .pill-container { padding-right: 110px; min-height: 40px; align-content: center; }
+        .share-btn:hover { border-color: var(--vibrant-pink); color: var(--vibrant-pink); }
+        .hero h1 { font: 800 clamp(2.2rem, 6vw, 4.2rem)/1.05 'Outfit', sans-serif; letter-spacing: -2px; margin: 16px 0 14px; overflow-wrap: anywhere; }
+        .where { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px; }
+        .pill-btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px; border-radius: 50px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 800; font-size: 0.95rem; text-decoration: none; color: var(--text-dark); background: var(--soft-lavender); transition: transform 0.15s, box-shadow 0.15s; }
+        .pill-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+        .pill-btn.primary { background: var(--hero-gradient); color: white; }
+
+        .columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+        .stack { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+        .fact { padding: 14px 0; border-top: 1px solid var(--line); }
+        .fact:first-of-type { border-top: 0; padding-top: 0; }
+        .fact span { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vibrant-pink); margin-bottom: 4px; }
+        .row-link { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); color: var(--text-dark); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+        .row-link:first-of-type { border-top: 0; }
+        .row-link:hover { color: var(--vibrant-pink); }
+        .add-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+        .add-row h2 { margin: 0 0 6px; }
+
+        .wrap > * { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .wrap > * { animation: none; } }
+        .site-footer p { margin: 0; }
+        .footer-tagline { margin-top: 10px !important; }
+        .footer-col-title { margin-bottom: 4px !important; }
+
+        @media (max-width: 860px) {
+            .columns { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .wrap { padding-top: 90px; }
+            .box { padding: 24px; }
+            .hero { padding: 26px; }
+            .share-btn { top: 26px; right: 26px; }
+            .top-row .motto { display: none; }
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-bar {
+            position: fixed; top: 0; left: 0; width: 100%; 
+            display: flex; justify-content: center; z-index: 1000; padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+        .nav-bar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .nav-container { width: 90%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo h1 { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-dark); margin: 0; }
+        .nav-logo h1 span { background: var(--hero-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-link { text-decoration: none; color: inherit; cursor: pointer; }
+        .nav-links { display: flex; gap: 22px; }
+        .nav-links a { color: var(--text-dark); text-decoration: none; font-weight: 500; font-size: 0.82rem; margin: 0; display: inline-flex; align-items: center; gap: 5px; }
+        .nav-links a.active { color: var(--vibrant-orange); font-weight: 700; }
+        .btn-nav {
+            background: var(--hero-gradient); color: white; padding: 10px 22px;
+            border-radius: 50px; font-weight: 700; text-decoration: none; transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,102,51,0.4); }
+
+        .nav-links .mobile-add-project {
+            display: none;
+        }
+
+        .desktop-btn {
+            display: inline-flex;
+        }
+
+        
+        /* --- THEME TOGGLE BUTTON --- */
+        .theme-toggle {
+            width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.18); backdrop-filter: blur(10px);
+            color: var(--text-dark); transition: background 0.3s, color 0.3s, transform 0.2s;
+            flex-shrink: 0;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+        .theme-toggle .moon-icon { display: block; }
+        .theme-toggle .sun-icon  { display: none; }
+
+        
+        /* --- MOBILE MENU STYLES --- */
+    .mobile-hamburger {
+        display: none;
+        cursor: pointer;
+        z-index: 1100;
+        width: 30px;
+        height: 20px;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .mobile-hamburger span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--vibrant-orange);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-bar.scrolled .mobile-hamburger span {
+        background-color: var(--vibrant-pink);
+    }
+
+    /* Mobile Drawer */
+    @media (max-width: 991px) {
+        .mobile-hamburger {
+            display: flex;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100vh;
+            width: 80%;
+            max-width: 300px;
+            background: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 1050;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-dark) !important;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        .nav-links a.active {
+            color: var(--vibrant-orange) !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-links .mobile-add-project {
+            background: var(--hero-gradient) !important;
+            color: white !important;
+            padding: 12px 28px !important;
+            border-radius: 50px !important;
+            font-weight: 700 !important;
+            margin-top: 20px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            text-decoration: none !important;
+        }
+
+        .desktop-btn {
+            display: none;
+        }
+
+        /* Hamburger Active State */
+        .mobile-hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+            background-color: var(--vibrant-orange) !important;
+        }
+        .mobile-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+            background-color: var(--vibrant-orange) !important;
+        }
+    }
+
+    
+        .pill-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+        .program-label {
+            display: inline-flex; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; 
+            font-weight: 800; padding: 4px 12px; border-radius: 8px; border: 1px solid;
+            
+        }
+
+        .label-Youth-led { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .label-Business { background-color: #fce7f3; color: #be185d; border-color: #fbcfe8; }
+        .label-Research { background-color: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+        .label-Competition { background-color: #fef3c7; color: #b45309; border-color: #fde68a; }
+
+        .subject-label {
+            display: inline-flex; font-size: 0.65rem; font-weight: 700; padding: 4px 10px; 
+            border-radius: 8px; background-color: var(--soft-lavender); color: var(--primary-purple);
+            border: 1px solid #e9e3ff;
+        }
+
+        
+        [data-theme="dark"] .nav-bar.scrolled {
+            background: rgba(19, 17, 30, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        [data-theme="dark"] .nav-logo h1 { color: var(--text-dark); }
+        [data-theme="dark"] .nav-links { background: #1a1728; }
+        [data-theme="dark"] .nav-links a { color: var(--text-dark) !important; }
+        [data-theme="dark"] .theme-toggle { background: rgba(255,255,255,0.08); color: var(--text-dark); }
+        [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+        [data-theme="dark"] .theme-toggle .sun-icon  { display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><h1><a href="index.html" class="logo-link"><span>Cause</span> Connect <span>Hub</span></a></h1></div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg> Home</a>
+                <a href="explore.html" class="active"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg> Find Extracurriculars</a>
+                <a href="award.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg> Awards & Scholarships</a>
+                <a href="resource.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg> Resource Hub</a>
+                <a href="project.html" class="mobile-add-project"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Add Your Project</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <!-- moon: shown in light mode -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <!-- sun: shown in dark mode -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </button>
+                <a href="project.html" class="btn-nav desktop-btn"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Add Your Project</a>
+            </div>
+            <div class="mobile-hamburger" id="hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wrap" id="listing"></main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-logo-col">
+                <a href="index.html" class="footer-logo">Cause Connect <span>Hub</span></a>
+                <p class="footer-tagline">Where young minds connect and make a difference.</p>
+            </div>
+            <div class="footer-links-col">
+                <p class="footer-col-title">Pages</p>
+                <a href="index.html">Home</a>
+                <a href="explore.html">Find Extracurriculars</a>
+                <a href="award.html">Awards &amp; Scholarships</a>
+                <a href="resource.html">Resource Hub</a>
+                <a href="project.html">Add Your Project</a>
+            </div>
+            <div class="footer-contact-col">
+                <p class="footer-col-title">Connect</p>
+                <a href="mailto:causeconnecthub@gmail.com">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                    causeconnecthub@gmail.com
+                </a>
+                <a href="https://www.instagram.com/causeconnecthub/" target="_blank">
+                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+                    @causeconnecthub
+                </a>
+                <a href="https://www.causeconnecthub.com" target="_blank">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3 12a8.959 8.959 0 01.284-2.253"/></svg>
+                    causeconnecthub.com
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Cause Connect Hub. Made with care for the next generation.</p>
+        </div>
+    </footer>
+
+    <style>
+        .site-footer {
+            background: white; border-top: 1px solid #f0e6ff;
+            margin-top: 80px; font-family: 'Outfit', sans-serif;
+        }
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 56px 40px 40px;
+            display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 48px;
+        }
+        .footer-logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #1f1535; }
+        .footer-logo span { background: linear-gradient(135deg, #ff3399, #ff6633); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-tagline { color: #9ca3af; font-size: 0.88rem; margin-top: 10px; line-height: 1.5; }
+        .footer-col-title { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: #c4b5d4; margin-bottom: 14px; }
+        .footer-links-col, .footer-contact-col { display: flex; flex-direction: column; gap: 10px; }
+        .footer-links-col a, .footer-contact-col a {
+            color: #6b7280; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+            transition: color 0.15s; display: flex; align-items: center; gap: 7px;
+        }
+        .footer-links-col a:hover, .footer-contact-col a:hover { color: #ff3399; }
+        .footer-bottom {
+            border-top: 1px solid #f0e6ff; padding: 18px 40px;
+            text-align: center; color: #c4b5d4; font-size: 0.8rem;
+        }
+        [data-theme="dark"] .site-footer { background: #1c1929; border-color: #2e2848; }
+        [data-theme="dark"] .footer-logo { color: white; }
+        [data-theme="dark"] .footer-links-col a, [data-theme="dark"] .footer-contact-col a { color: #a78bbc; }
+        [data-theme="dark"] .footer-bottom { border-color: #2e2848; }
+        @media (max-width: 768px) {
+            .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px 28px; }
+            .footer-bottom { padding: 16px 24px; }
+        }
+    </style>
+
+    <script src="listing-slug.js"></script>
+    <script>
+        const main = document.getElementById('listing');
+
+        // Small helper: build an element with a class and optional text
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text) node.textContent = text;
+            return node;
+        }
+
+        function box(heading, ...children) {
+            const section = el('section', 'box');
+            section.append(el('h2', '', heading), ...children);
+            return section;
+        }
+
+        function outLink(className, href, text) {
+            const a = el('a', className, text);
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.append(el('span', '', '↗'));
+            return a;
+        }
+
+        function topRow() {
+            const row = el('div', 'top-row');
+            const back = el('a', 'back-link', '← Back to all opportunities');
+            back.href = 'explore.html';
+            // Going "back" keeps the visitor's filters and scroll position
+            back.addEventListener('click', e => {
+                if (/\/explore(\.html)?([?#]|$)/.test(document.referrer) && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            });
+            row.append(back, el('span', 'motto', 'A place to start ✦'));
+            return row;
+        }
+
+        function render(card) {
+            const name = card.querySelector('h3').textContent.trim();
+            const location = card.querySelector('.meta-text')?.textContent.trim();
+            const description = card.querySelector('.card-desc');
+            const looking = card.querySelector('.box-text');
+            const extra = card.querySelector('template.card-more');
+            const type = card.querySelector('.program-label');
+            const subjects = [...card.querySelectorAll('.subject-label')].map(s => s.textContent.trim());
+            const apply = card.querySelector('.btn-apply');
+            const insta = card.querySelector('.btn-insta');
+            const applyText = apply ? apply.textContent.trim() : '';
+
+            document.title = `${name} | Cause Connect Hub`;
+
+            // Top card
+            const hero = el('section', 'box hero');
+            const share = el('button', 'share-btn', 'Share');
+            share.addEventListener('click', () => {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => share.textContent = 'Link copied')
+                    .catch(() => share.textContent = 'Copy the address bar link');
+            });
+            const pills = card.querySelector('.pill-container').cloneNode(true);
+            hero.append(share, pills, el('h1', '', name), el('div', 'where', location));
+            const actions = el('div', 'actions');
+            if (apply) actions.append(outLink('pill-btn primary', apply.getAttribute('href'), applyText));
+            if (insta) actions.append(outLink('pill-btn', insta.getAttribute('href'), 'Instagram'));
+            hero.append(actions);
+
+            // Left column
+            const left = el('div', 'stack');
+            if (description) {
+                const p = el('p');
+                p.innerHTML = description.innerHTML;   // our own page's content
+                left.append(box('About this opportunity.', p));
+            }
+            if (looking) left.append(box("Who they're looking for.", el('p', '', looking.textContent.trim())));
+            // Optional: extra details written inside a card in <template class="card-more">
+            if (extra) {
+                const more = el('div');
+                more.append(extra.content.cloneNode(true));
+                left.append(box('More to know.', more));
+            }
+            const addText = el('div');
+            addText.append(el('h2', '', 'Running something of your own?'), el('p', '', 'Add your project and find your people.'));
+            const addButton = el('a', 'pill-btn', 'Add your project +');
+            addButton.href = 'project.html';
+            const addRow = el('section', 'box add-row');
+            addRow.append(addText, addButton);
+            left.append(addRow);
+
+            // Right column
+            const right = el('div', 'stack');
+            const facts = [
+                ['Type', type?.textContent.trim()],
+                ['Location', location],
+                ['Subjects', subjects.join(', ')]
+            ].filter(([, value]) => value).map(([label, value]) => {
+                const fact = el('div', 'fact');
+                fact.append(el('span', '', label), document.createTextNode(value));
+                return fact;
+            });
+            right.append(box('At a glance.', ...facts));
+            const links = [];
+            if (apply) links.push(outLink('row-link', apply.getAttribute('href'), applyText));
+            if (insta) links.push(outLink('row-link', insta.getAttribute('href'), 'Instagram'));
+            if (links.length) right.append(box('Make a connection.', ...links));
+
+            const columns = el('div', 'columns');
+            columns.append(left, right);
+            main.replaceChildren(topRow(), hero, columns);
+        }
+
+        function showMessage(title, text) {
+            const link = el('a', 'pill-btn primary', 'See all opportunities');
+            link.href = 'explore.html';
+            const actions = el('div', 'actions');
+            actions.append(link);
+            const section = el('section', 'box hero');
+            section.append(el('h2', '', title), el('p', '', text), actions);
+            main.replaceChildren(topRow(), section);
+        }
+
+        let listingsPromise;
+        async function load() {
+            try {
+                // The listings live in explore.html, so a new card there gets its own page automatically
+                listingsPromise ??= fetch('explore.html')
+                    .then(res => { if (!res.ok) throw new Error(res.status); return res.text(); })
+                    .then(html => cchListings(new DOMParser().parseFromString(html, 'text/html')));
+                const listings = await listingsPromise;
+                const slug = window.location.hash.slice(1).toLowerCase();
+                const match = listings.find(item => item.slug === slug);
+                if (match) render(match.card);
+                else showMessage("We couldn't find that one.", 'It may have been renamed or removed.');
+                window.scrollTo(0, 0);
+            } catch (error) {
+                listingsPromise = undefined;
+                showMessage("This page didn't load.", 'Please check your connection and try again.');
+            }
+        }
+        window.addEventListener('hashchange', load);
+        load();
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
