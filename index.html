@@ -427,10 +427,9 @@
         animation: slideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1.45s forwards;
     }
 
-    @keyframes btnRing {
-        0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.55), 0 12px 32px rgba(0,0,0,0.12); }
-        65%  { box-shadow: 0 0 0 18px rgba(255,255,255,0), 0 12px 32px rgba(0,0,0,0.12); }
-        100% { box-shadow: 0 0 0 0 rgba(255,255,255,0),   0 12px 32px rgba(0,0,0,0.12); }
+    @keyframes btnGloss {
+        0%        { transform: translateX(-180%) skewX(-20deg); }
+        45%, 100% { transform: translateX(420%) skewX(-20deg); }
     }
     @keyframes arrowNudge {
         0%, 100% { transform: translateX(0); }
@@ -447,9 +446,9 @@
         text-decoration: none;
         font-size: 1.1rem;
         transition: all 0.3s ease;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.14);
-        animation: btnRing 2.2s ease-out 2.8s infinite;
+        box-shadow: 0 6px 0 #4a0f66, 0 14px 30px rgba(0,0,0,0.18);
         position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -460,10 +459,23 @@
         animation: arrowNudge 1.4s ease-in-out 3s infinite;
     }
 
+    .btn-main::after {
+        content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 30%;
+        background: linear-gradient(90deg, transparent, rgba(255,51,153,0.28), rgba(255,204,51,0.35), transparent);
+        transform: translateX(-180%) skewX(-20deg);
+        animation: btnGloss 3s ease-in-out 2.5s infinite;
+        pointer-events: none;
+    }
     .btn-main:hover {
         transform: translateY(-3px) scale(1.03);
-        box-shadow: 0 18px 44px rgba(0,0,0,0.16), 0 0 28px rgba(255,255,255,0.25);
-        animation: none;
+        box-shadow: 0 9px 0 #4a0f66, 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .btn-main:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #4a0f66, 0 6px 14px rgba(0,0,0,0.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .btn-main::after, .btn-main .btn-arrow { animation: none; }
     }
     .btn-main:hover .btn-arrow { animation: none; transform: translateX(4px); }
 
