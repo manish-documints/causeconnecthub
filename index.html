@@ -1513,7 +1513,7 @@
             <div class="mock-url-bar">causeconnecthub.com/explore</div>
           </div>
           <div class="mock-body" style="padding:0; overflow:hidden; min-height:0;">
-            <img src="exploreshot.webp" alt="Explore listings" style="width:100%; display:block; margin-top:-11%;">
+            <video class="step-demo" src="explore-demo.mp4" poster="explore-demo.jpg" width="1600" height="872" preload="none" muted loop playsinline aria-label="Browsing listings on the Find Extracurriculars page" style="width:100%; height:auto; display:block;"></video>
           </div>
         </div>
       </div>
@@ -1539,7 +1539,7 @@
             <div class="mock-url-bar">causeconnecthub.com/award</div>
           </div>
           <div class="mock-body" style="padding:0; overflow:hidden; min-height:0;">
-            <img src="awards.webp" alt="Awards and scholarships page" style="width:100%; display:block; margin-top:-11%;">
+            <video class="step-demo" src="awards-demo.mp4" poster="awards-demo.jpg" width="1600" height="872" preload="none" muted loop playsinline aria-label="Browsing and opening a scholarship on the Awards and Scholarships page" style="width:100%; height:auto; display:block;"></video>
           </div>
         </div>
       </div>
@@ -1565,7 +1565,7 @@
             <div class="mock-url-bar">causeconnecthub.com/resource</div>
           </div>
           <div class="mock-body" style="padding:0; overflow:hidden; min-height:0;">
-            <img src="resourcespage.webp" alt="Resources page" style="width:100%; display:block; margin-top:-11%;">
+            <video class="step-demo" src="resources-demo.mp4" poster="resources-demo.jpg" width="1600" height="872" preload="none" muted loop playsinline aria-label="Taking the EC Interest Finder quiz on the Resource Hub page" style="width:100%; height:auto; display:block;"></video>
           </div>
         </div>
       </div>
@@ -1591,7 +1591,7 @@
             <div class="mock-url-bar">causeconnecthub.com/project</div>
           </div>
           <div class="mock-body" style="padding:0; overflow:hidden; min-height:0;">
-            <img src="submityourorojectpage.webp" alt="Add your project page" style="width:100%; display:block; margin-top:-11%;">
+            <video class="step-demo" src="project-demo.mp4" poster="project-demo.jpg" width="1600" height="872" preload="none" muted loop playsinline aria-label="Scrolling through the project submission form" style="width:100%; height:auto; display:block;"></video>
           </div>
         </div>
       </div>
@@ -1826,5 +1826,20 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
     <script src="smooth-scroll.js"></script>
+<script>
+  // Homepage videos load and play only when scrolled near, to keep the page fast
+  const demos = document.querySelectorAll('.step-demo');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    demos.forEach(demo => demo.controls = true);
+  } else {
+    const demoWatcher = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return target.pause();
+        target.play().catch(error => { if (error.name === 'NotAllowedError') target.controls = true; });
+      });
+    }, { rootMargin: '150px 0px' });
+    demos.forEach(demo => demoWatcher.observe(demo));
+  }
+</script>
 </body>
 </html>
