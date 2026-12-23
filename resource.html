@@ -49,41 +49,6 @@
                 linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
             background-size: 32px 32px;
         }
-        .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-        .orb {
-            position: absolute;
-            mix-blend-mode: multiply;
-            filter: blur(85px);
-            will-change: transform;
-            animation: orbDrift ease-in-out infinite, blobMorph ease-in-out infinite alternate;
-        }
-        .orb-1 { width: 260px; height: 220px; top: -5%; left: -4%; background: radial-gradient(ellipse, rgba(255,205,40,0.70) 0%, rgba(255,180,20,0.22) 70%); border-radius: 62% 38% 70% 30% / 52% 64% 36% 68%; animation-duration: 26s, 9s; animation-delay: 0s, 0s; }
-        .orb-2 { width: 190px; height: 210px; top: 35%; right: -3%; background: radial-gradient(ellipse, rgba(255,85,25,0.65) 0%, rgba(255,60,10,0.20) 70%); border-radius: 44% 56% 32% 68% / 68% 34% 66% 42%; animation-duration: 32s, 12s; animation-delay: -10s, -4s; }
-        .orb-3 { width: 220px; height: 180px; bottom: -4%; left: 22%; background: radial-gradient(ellipse, rgba(255,158,75,0.68) 0%, rgba(255,135,55,0.21) 70%); border-radius: 38% 62% 55% 45% / 60% 44% 56% 40%; animation-duration: 28s, 14s; animation-delay: -15s, -7s; }
-        .orb-4 { width: 150px; height: 165px; top: 18%; left: 48%; background: radial-gradient(ellipse, rgba(255,112,0,0.63) 0%, rgba(245,90,0,0.19) 70%); border-radius: 55% 45% 40% 60% / 45% 60% 40% 55%; animation-duration: 22s, 8s; animation-delay: -5s, -2s; }
-        .orb-5 { width: 200px; height: 170px; top: 60%; left: 6%; background: radial-gradient(ellipse, rgba(255,178,22,0.67) 0%, rgba(255,155,10,0.21) 70%); border-radius: 70% 30% 50% 50% / 35% 65% 35% 65%; animation-duration: 36s, 16s; animation-delay: -20s, -9s; }
-        @keyframes orbDrift {
-            0%   { transform: translate(0px,   0px)   scale(1);    }
-            14%  { transform: translate(65px,  -85px)  scale(1.20); }
-            28%  { transform: translate(-55px,  60px)  scale(0.82); }
-            42%  { transform: translate(85px,   75px)  scale(1.15); }
-            57%  { transform: translate(-70px, -50px)  scale(0.86); }
-            71%  { transform: translate(45px,  100px)  scale(1.22); }
-            85%  { transform: translate(-80px,  25px)  scale(0.80); }
-            100% { transform: translate(0px,   0px)   scale(1);    }
-        }
-        @keyframes blobMorph {
-            0%   { border-radius: 60% 40% 68% 32% / 55% 62% 38% 65%; }
-            25%  { border-radius: 40% 60% 30% 70% / 72% 28% 68% 32%; }
-            50%  { border-radius: 70% 30% 55% 45% / 38% 68% 32% 62%; }
-            75%  { border-radius: 30% 70% 68% 32% / 62% 38% 60% 40%; }
-            100% { border-radius: 60% 40% 68% 32% / 55% 62% 38% 65%; }
-        }
-
-        @media (max-width: 768px) {
-            .orb-2, .orb-3, .orb-4, .orb-5 { display: none; }
-            .orb-1 { width: 200px; height: 180px; opacity: 0.45; filter: blur(60px); }
-        }
 
         /* --- NAVIGATION --- */
         .nav-bar {
@@ -130,10 +95,6 @@
         background-color: var(--vibrant-orange);
         border-radius: 3px;
         transition: all 0.3s ease;
-    }
-
-    .nav-bar.scrolled .mobile-hamburger span {
-        background-color: var(--vibrant-orange);
     }
 
     /* Mobile Drawer */
@@ -475,12 +436,6 @@
         [data-theme="dark"] .progress-bar { background: #2e2848; }
         [data-theme="dark"] .done-banner { background: #1e1a2e; }
         [data-theme="dark"] .done-banner span { color: var(--text-muted); }
-        [data-theme="dark"] .orb { mix-blend-mode: screen; }
-        [data-theme="dark"] .orb-1 { background: radial-gradient(ellipse, rgba(160,90,255,0.28) 0%, rgba(120,60,220,0.07) 70%); }
-        [data-theme="dark"] .orb-2 { background: radial-gradient(ellipse, rgba(80,150,255,0.22) 0%, rgba(60,110,220,0.06) 70%); }
-        [data-theme="dark"] .orb-3 { background: radial-gradient(ellipse, rgba(200,110,255,0.25) 0%, rgba(160,80,220,0.06) 70%); }
-        [data-theme="dark"] .orb-4 { background: radial-gradient(ellipse, rgba(100,90,255,0.20) 0%, rgba(80,70,200,0.05) 70%); }
-        [data-theme="dark"] .orb-5 { background: radial-gradient(ellipse, rgba(180,130,255,0.24) 0%, rgba(150,100,230,0.06) 70%); }
         .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1); }
         .reveal.in-view { opacity: 1; transform: translateY(0); }
 
