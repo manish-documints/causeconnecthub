@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide 01: Finding Volunteer Opportunities | Cause Connect Hub</title>
+    <meta name="description" content="Find causes you care about, discover organizations, and get involved. A free volunteering guide for students from Cause Connect Hub.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H74MT46HB1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-H74MT46HB1');
+</script>
+
+
+    <style>
+        :root {
+            --vibrant-pink: #ff3399;
+            --vibrant-orange: #ff6633;
+            --vibrant-yellow: #ffcc33;
+            --hero-gradient: linear-gradient(135deg, #ff3399 0%, #ff6633 50%, #ffcc33 100%);
+            --soft-bg: #fffcf9;
+            --text-dark: #1a1a1a;
+            --text-muted: #64748b;
+            --primary-purple: #4a0f66;
+            --soft-lavender: #f7f3ff;
+            --pastel-bg: #fdf2f8; 
+            --pastel-border: #f9c7d8; 
+            --aura-color: rgba(255, 51, 153, 0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--soft-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-bar {
+            position: fixed; top: 0; left: 0; width: 100%; 
+            display: flex; justify-content: center; z-index: 1000; padding: 20px 0;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .nav-container { width: 90%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo h1 { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-dark); margin: 0; }
+        .nav-logo h1 span { background: var(--hero-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-link { text-decoration: none; color: inherit; cursor: pointer; }
+        
+        .nav-links { display: flex; gap: 22px; }
+        .nav-links a { color: var(--text-dark); text-decoration: none; font-weight: 500; font-size: 0.82rem; margin: 0; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+        .nav-links a.active { color: var(--vibrant-orange); font-weight: 800; }
+        .nav-links .mobile-add-project { display: none; }
+        .desktop-btn { display: inline-flex; }
+
+        .btn-nav {
+            background: var(--hero-gradient); color: white; padding: 10px 22px;
+            display: inline-flex; align-items: center; gap: 6px;
+            border-radius: 50px; font-weight: 700; text-decoration: none; transition: 0.2s;
+            cursor: pointer; border: none;
+        }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,102,51,0.4); }
+    /* --- MOBILE MENU STYLES --- */
+    .mobile-hamburger {
+        display: none;
+        cursor: pointer;
+        z-index: 1100;
+        width: 30px;
+        height: 20px;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .mobile-hamburger span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--vibrant-orange);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+    }
+
+    /* Mobile Drawer */
+    @media (max-width: 991px) {
+        .mobile-hamburger {
+            display: flex;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            height: 100vh;
+            width: 80%;
+            max-width: 300px;
+            background: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            z-index: 1050;
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-dark) !important;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        .nav-links a.active {
+            color: var(--vibrant-orange) !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-links .mobile-add-project {
+            background: var(--hero-gradient) !important;
+            color: white !important;
+            padding: 12px 28px !important;
+            border-radius: 50px !important;
+            font-weight: 700 !important;
+            margin-top: 20px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            text-decoration: none !important;
+        }
+
+        .desktop-btn {
+            display: none;
+        }
+
+        /* Hamburger Active State */
+        .mobile-hamburger.active span:nth-child(1) {
+            transform: translateY(8.5px) rotate(45deg);
+            background-color: var(--vibrant-orange) !important;
+        }
+        .mobile-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-hamburger.active span:nth-child(3) {
+            transform: translateY(-8.5px) rotate(-45deg);
+            background-color: var(--vibrant-orange) !important;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-outer { padding-top: 90px; padding-bottom: 40px; }
+        .hero-box { padding: 50px 24px; border-radius: 24px; }
+        .hero-box h2 { font-size: 2.6rem; }
+        .hero-box p { font-size: 0.95rem; }
+        .content-wrap { padding: 0 16px 60px; }
+    }
+    @media (max-width: 480px) {
+        .hero-box h2 { font-size: 2.2rem; }
+    }
+
+        /* --- HERO SECTION --- */
+        .hero-outer {
+            padding-top: 120px;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 60px; 
+        }
+
+        .hero-box {
+            width: 95%;
+            max-width: 1200px;
+            background: var(--hero-gradient);
+            padding: 100px 80px 96px;
+            text-align: center;
+            color: white;
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(255, 102, 51, 0.22);
+            overflow: hidden;
+        }
+        .hero-box::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.32) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 20%, black 80%);
+            -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 20%, black 80%);
+            pointer-events: none;
+        }
+        .hero-box h2 { font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.08; margin-bottom: 16px; position: relative; }
+        .hero-box p { font-size: 1.1rem; opacity: 0.88; max-width: 560px; margin: 0 auto; line-height: 1.6; position: relative; }
+
+        /* --- THEME TOGGLE --- */
+        .theme-toggle {
+            width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-dark); background: rgba(0,0,0,0.06); backdrop-filter: blur(10px);
+            transition: background 0.3s, color 0.3s, transform 0.2s; flex-shrink: 0;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+        .theme-toggle .moon-icon { display: block; }
+        .theme-toggle .sun-icon  { display: none; }
+
+        /* --- DARK MODE --- */
+        [data-theme="dark"] {
+            --vibrant-pink: #d03f82;
+            --vibrant-orange: #cf5528;
+            --vibrant-yellow: #c99c28;
+            --hero-gradient: linear-gradient(135deg, #d03f82 0%, #cf5528 50%, #c99c28 100%);
+            --soft-bg: #13111e;
+            --text-dark: #ede9ff;
+            --text-muted: #9896b8;
+            --primary-purple: #c8aaff;
+            --soft-lavender: #1f1b30;
+            --pastel-bg: #1b1728;
+            --pastel-border: #302848;
+            --aura-color: rgba(160, 110, 255, 0.18);
+        }
+        [data-theme="dark"] body { background: var(--soft-bg); color: var(--text-dark); }
+        [data-theme="dark"] .nav-bar { background: rgba(19, 17, 30, 0.95) !important; }
+        [data-theme="dark"] .nav-logo h1 { color: var(--text-dark); }
+        [data-theme="dark"] .nav-links { background: #1a1728; }
+        [data-theme="dark"] .nav-links a { color: var(--text-dark) !important; }
+        [data-theme="dark"] .theme-toggle { background: rgba(255,255,255,0.08); color: var(--text-dark); }
+        [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+        [data-theme="dark"] .theme-toggle .sun-icon  { display: block; }
+        
+        /* --- GUIDE --- */
+        button, input, select, textarea { font-family: inherit; }
+        .hero-outer { padding-bottom: 40px; }
+        .hero-box { padding: 64px 32px; }
+        .layout { width: 95%; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+        .side { position: sticky; top: 104px; }
+        .back { color: var(--text-muted); font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+        .back:hover { color: var(--vibrant-orange); }
+        .side-title { font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-purple); margin: 22px 0 8px; }
+        .side ol { list-style: none; margin: 0; padding: 0; }
+        .side li a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; color: var(--text-muted); font-weight: 700; font-size: 0.87rem; text-decoration: none; }
+        .side li a:hover { color: var(--vibrant-orange); }
+        .side li a.current { background: var(--pastel-bg); color: var(--primary-purple); }
+        /* hand-drawn step numbers, like the notes on the Resource Hub */
+        .num { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; line-height: 1; width: 32px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--vibrant-orange); border: 2px solid var(--vibrant-orange); border-radius: 52% 46% 55% 44% / 48% 56% 42% 54%; transform: rotate(-5deg); }
+        .side a.current .num { background: var(--vibrant-orange); color: white; }
+        .sheet { background: white; border: 1px solid #f1f5f9; border-radius: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); padding: 12px 48px 40px; }
+        .sheet section { padding: 34px 0; border-bottom: 1px solid #f1f5f9; scroll-margin-top: 100px; }
+        .sheet h2, .sheet h3 { font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-purple); }
+        .sheet h2 { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; line-height: 1.2; margin: 0 0 14px; }
+        .sheet h3 { font-size: 1.05rem; margin: 28px 0 4px; }
+        .sheet p, .sheet li { font-size: 0.95rem; line-height: 1.7; color: var(--text-muted); margin: 0 0 10px; }
+        .sheet li strong { color: var(--text-dark); }
+        .sheet ul { padding-left: 20px; list-style: disc; margin: 0; }
+        .sheet li { margin-bottom: 4px; }
+        .sheet a { color: var(--vibrant-orange); font-weight: 800; }
+        .callout { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: var(--pastel-bg); }
+        .callout p { margin: 0; }
+        /* buttons: orange is the main action, outlined is the quiet one */
+        .sheet .btn-action, .sheet .btn-secondary { display: inline-block; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .sheet .btn-action { background: var(--vibrant-orange); color: white; border: 1.5px solid var(--vibrant-orange); padding: 10px 24px; }
+        .sheet .btn-action:hover { transform: translateY(-2px); box-shadow: 0 8px 18px var(--aura-color); }
+        .sheet .btn-secondary { background: transparent; color: var(--vibrant-orange); border: 1.5px solid var(--pastel-border); padding: 6px 16px; white-space: nowrap; }
+        .sheet .btn-secondary:hover { border-color: var(--vibrant-orange); background: var(--pastel-bg); }
+        .causes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .cause { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 14px; background: transparent; border: 2px solid #f1f5f9; border-radius: 18px; cursor: pointer; transition: 0.2s; }
+        .cause:hover { border-color: var(--vibrant-orange); }
+        .cause[aria-pressed="true"] { border-color: var(--vibrant-orange); background: var(--pastel-bg); }
+        .cause-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: var(--pastel-bg); color: var(--vibrant-orange); }
+        .cause[aria-pressed="true"] .cause-icon { background: var(--vibrant-orange); color: white; }
+        .cause strong { display: block; font-size: 0.9rem; color: var(--primary-purple); }
+        .cause strong + span { display: block; font-size: 0.78rem; line-height: 1.45; color: var(--text-muted); }
+        .saved { font-weight: 700; margin-top: 14px !important; }
+        .levels { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+        .level { padding: 9px 20px; border-radius: 50px; border: 2px solid #f1f5f9; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+        .level[aria-pressed="true"] { background: var(--vibrant-orange); border-color: var(--vibrant-orange); color: white; }
+        .small-label { font-weight: 800; color: var(--primary-purple) !important; margin-bottom: 4px !important; }
+        .sheet ul.sites, .sheet ul.searches { list-style: none; padding: 0; }
+        .sites li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px dashed var(--pastel-border); margin: 0; }
+        .searches li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px dashed var(--pastel-border); margin: 0; }
+        select, input, textarea { box-sizing: border-box; border: 2px solid #f1f5f9; border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; background: white; color: var(--text-dark); }
+        select:focus, input:focus, textarea:focus { outline: none; border-color: var(--vibrant-orange); }
+        .pick { display: block; font-weight: 800; font-size: 0.85rem; color: var(--primary-purple); margin: 8px 0; }
+        .pick select { display: block; width: 100%; max-width: 340px; margin-top: 6px; }
+        .choices { display: grid; gap: 10px; }
+        .choice { text-align: left; padding: 14px 20px; border-radius: 18px; border: 2px solid #f1f5f9; background: transparent; color: var(--text-dark); font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
+        .choice:hover { border-color: var(--vibrant-orange); background: var(--pastel-bg); }
+        .choice.right { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+        .choice.wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+        .explain { font-weight: 700; margin-top: 12px !important; }
+        .opp { border: 2px solid #f1f5f9; border-radius: 18px; margin-bottom: 10px; }
+        .opp summary { cursor: pointer; padding: 14px 18px; font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-purple); }
+        .opp-name { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); margin-left: 8px; }
+        .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px 18px; }
+        .fields label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+        .fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-weight: 500; resize: vertical; }
+        .fields .wide { grid-column: 1 / -1; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 14px; }
+        .actions span { font-size: 0.82rem; color: var(--text-muted); }
+        .outro { text-align: center; padding-top: 38px; }
+        .outro h2 { justify-content: center; }
+        .outro .sign { font-weight: 800; color: var(--primary-purple); margin-top: 18px; }
+        .next { margin-top: 26px; padding-top: 22px; border-top: 2px dashed var(--pastel-border); }
+        .scrawl { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.7rem; color: var(--vibrant-pink) !important; transform: rotate(-3deg); margin: 0 !important; }
+        [data-theme="dark"] :is(.sheet, select, input, textarea) { background: #1c1929; border-color: #2e2848; }
+        [data-theme="dark"] :is(.sheet section, .cause, .level, .choice, .opp) { border-color: #2e2848; }
+        [data-theme="dark"] :is(.cause[aria-pressed="true"], .level[aria-pressed="true"]) { border-color: var(--vibrant-orange); }
+        [data-theme="dark"] .choice.right { background: #10291b; border-color: #16a34a; color: #86efac; }
+        [data-theme="dark"] .choice.wrong { background: #2d1416; border-color: #dc2626; color: #fca5a5; }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; gap: 18px; }
+            .side { position: static; }
+            .side-title { margin-top: 14px; }
+            .side ol { display: flex; flex-wrap: wrap; gap: 4px; }
+        }
+        @media (max-width: 600px) {
+            .hero-box { padding: 44px 22px; }
+            .sheet { padding: 4px 20px 28px; border-radius: 24px; }
+            .causes, .fields { grid-template-columns: 1fr; }
+            .searches li { flex-direction: column; align-items: flex-start; }
+        }
+        @media print {
+            .nav-bar, .hero-outer, .side, .site-footer, .sheet > section:not(#step5), .outro, .actions { display: none !important; }
+            .layout { display: block; width: 100%; }
+            .sheet { border: none; box-shadow: none; padding: 0; }
+            .opp { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><h1><a href="index.html" class="logo-link"><span>Cause</span> Connect <span>Hub</span></a></h1></div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg> Home</a>
+                <a href="explore.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg> Find Extracurriculars</a>
+                <a href="award.html"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg> Awards & Scholarships</a>
+                <a href="resource.html" class="active"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg> Resource Hub</a>
+                <a href="project.html" class="mobile-add-project"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Add Your Project</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                <a href="project.html" class="btn-nav desktop-btn"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Add Your Project</a>
+            </div>
+            <div class="mobile-hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-outer">
+        <section class="hero-box">
+            <h2>Finding Volunteer Opportunities</h2>
+            <p>Find causes you care about. Discover organizations. Get involved.</p>
+        </section>
+    </div>
+
+    <div class="layout">
+        <aside class="side">
+            <a class="back" href="resource.html">&#8592; Back to Resource Hub</a>
+            <p class="side-title">Guide 01</p>
+            <ol>
+                <li><a href="#step1"><span class="num">1</span>Your passions</a></li>
+                <li><a href="#step2"><span class="num">2</span>Where to help</a></li>
+                <li><a href="#step3"><span class="num">3</span>Where to search</a></li>
+                <li><a href="#step4"><span class="num">4</span>Find the right fit</a></li>
+                <li><a href="#step5"><span class="num">5</span>Save favorites</a></li>
+            </ol>
+        </aside>
+
+        <main class="sheet">
+            <section>
+                <h2>Welcome!</h2>
+                <p>Want to start volunteering but aren't sure where to look?</p>
+                <p>There are so many organizations doing meaningful work, but finding the right opportunity can sometimes be the hardest part.</p>
+                <p>Whether you're interested in education, environmental sustainability, gender equality, or helping your local community, there are plenty of ways to get involved.</p>
+                <p>At Cause Connect Hub, we want to make it easier for young people to discover these opportunities and connect with organizations creating change.</p>
+                <p><strong>Let's get started!</strong></p>
+            </section>
+
+            <section id="step1">
+                <h2><span class="num">1</span>What are you passionate about?</h2>
+                <p>Start by thinking about the causes you care about. Finding something you're genuinely interested in makes volunteering much more meaningful.</p>
+                <h3>Try it!</h3>
+                <p>Choose the causes that interest you. You can select more than one!</p>
+                <div class="causes">
+                    <button type="button" class="cause" data-cause="Education &amp; Literacy" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14A2.5 2.5 0 0 0 6.5 22H20"/></svg></span>
+                        <span><strong>Education &amp; Literacy</strong><span>Tutoring, reading programs, and school supply drives.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Gender Equality" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></span>
+                        <span><strong>Gender Equality</strong><span>Mentoring, awareness work, and equal access to opportunities.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Environment &amp; Sustainability" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 14M5 20l8-8"/></svg></span>
+                        <span><strong>Environment &amp; Sustainability</strong><span>Cleanups, tree planting, and conservation projects.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Animal Welfare" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 6.500 0 3 3 2 6 2s6 1 6-2c0-2.500-3-6.500-6-6.500z"/></svg></span>
+                        <span><strong>Animal Welfare</strong><span>Shelter support, foster programs, and pet supply drives.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Health &amp; Wellbeing" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1zM3.500 12H8l2-3 3 6 2-3h5.500"/></svg></span>
+                        <span><strong>Health &amp; Wellbeing</strong><span>Health awareness, mental wellbeing, and charity runs.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Human Rights" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7h6L4 7zm16 0-3 7h6l-3-7z"/></svg></span>
+                        <span><strong>Human Rights</strong><span>Advocacy, education, and support for vulnerable communities.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Food Security" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 9h14l-1.5 11h-11L5 9zm4 0 3-6 3 6"/></svg></span>
+                        <span><strong>Food Security</strong><span>Food banks, meal packing, and community pantries.</span></span>
+                    </button>
+                    <button type="button" class="cause" data-cause="Technology &amp; Digital Access" aria-pressed="false">
+                        <span class="cause-icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg></span>
+                        <span><strong>Technology &amp; Digital Access</strong><span>Teaching digital skills and helping people get online.</span></span>
+                    </button>
+                </div>
+                <p class="saved" id="savedCauses" aria-live="polite"></p>
+                <div class="callout"><p><strong>A little inspiration:</strong> Visit <a href="index.html">Cause Connect Hub</a> to explore organizations and youth-led initiatives. You might discover a cause or project you hadn't considered before!</p></div>
+            </section>
+
+            <section id="step2">
+                <h2><span class="num">2</span>Where would you like to make an impact?</h2>
+                <p>Volunteer opportunities aren't limited to your neighborhood. You can get involved locally, nationally, or internationally.</p>
+                <h3>Try it!</h3>
+                <p>Which type of opportunity interests you most?</p>
+                <div class="levels"><button type="button" class="level" data-level="local" aria-pressed="true" aria-controls="level-local">Local</button><button type="button" class="level" data-level="national" aria-pressed="false" aria-controls="level-national">National</button><button type="button" class="level" data-level="international" aria-pressed="false" aria-controls="level-international">International</button></div>
+                <div class="level-panel" id="level-local">
+                    <p>Start in your own community! Look at libraries, food banks, animal shelters, schools, community centers, and local nonprofits.</p>
+                    <p class="small-label">Where to search</p>
+                    <ul><li>Ask your school counselor about community partners</li><li>Search JustServe for projects near you</li><li>Visit your local library or food bank website</li></ul>
+                </div>
+                <div class="level-panel" id="level-national" hidden>
+                    <p>Explore organizations with programs and chapters across the country. Look for national youth initiatives, student clubs, and service campaigns.</p>
+                    <p class="small-label">Where to search</p>
+                    <ul><li>Browse Youth Service America programs</li><li>Look through DoSomething campaigns</li><li>Check which national clubs have a chapter at your school</li></ul>
+                </div>
+                <div class="level-panel" id="level-international" hidden>
+                    <p>Support global causes through international organizations, youth initiatives, and virtual volunteering. Remember that some programs have minimum age requirements, and international travel opportunities need additional planning and supervision.</p>
+                    <p class="small-label">Where to search</p>
+                    <ul><li>Search Idealist for remote volunteer roles</li><li>Explore youth-led projects on Cause Connect Hub</li><li>Ask about age limits before you apply</li></ul>
+                </div>
+            </section>
+
+            <section id="step3">
+                <h2><span class="num">3</span>Where can you find opportunities?</h2>
+                <p>Here are a few websites worth exploring:</p>
+                <ul class="sites">
+                <li><a href="https://www.justserve.org/" target="_blank" rel="noopener"><strong>JustServe</strong> <span aria-hidden="true">&#8599;</span></a><span>Find community service projects in your area.</span></li>
+                <li><a href="https://www.idealist.org/volunteer" target="_blank" rel="noopener"><strong>Idealist</strong> <span aria-hidden="true">&#8599;</span></a><span>Search for nonprofit and volunteer opportunities by cause and location.</span></li>
+                <li><a href="https://ysa.org/" target="_blank" rel="noopener"><strong>Youth Service America</strong> <span aria-hidden="true">&#8599;</span></a><span>Explore youth service programs, community initiatives, and volunteering resources.</span></li>
+                <li><a href="https://dosomething.org/" target="_blank" rel="noopener"><strong>DoSomething</strong> <span aria-hidden="true">&#8599;</span></a><span>Discover youth-focused campaigns and ways to take action on causes you care about.</span></li>
+                <li><a href="https://www.redcross.org/volunteer/become-a-volunteer/youth-opportunities.html" target="_blank" rel="noopener"><strong>American Red Cross Youth Opportunities</strong> <span aria-hidden="true">&#8599;</span></a><span>Explore youth volunteering programs and opportunities through Red Cross.</span></li>
+                <li><a href="explore.html"><strong>Cause Connect Hub</strong> <span aria-hidden="true">&#8599;</span></a><span>Discover youth-led initiatives, organizations, and projects focused on making a difference.</span></li>
+                </ul>
+                <p>You can also find opportunities by searching nonprofit websites directly or asking teachers, counselors, and community members for recommendations.</p>
+                <h3>Try it!</h3>
+                <p>Pick one of your interests from Step 1 and try searching for an opportunity.</p>
+                <label class="pick">Show searches for
+                    <select id="genCause"></select>
+                </label>
+                <ul class="searches" id="genList"></ul>
+            </section>
+
+            <section id="step4">
+                <h2><span class="num">4</span>Find the right fit</h2>
+                <p>Found something interesting? Before getting involved, take a minute to research the organization. A few things to check:</p>
+                <ul class="checklist">
+            <li><strong>Age requirements:</strong> Are students your age allowed to participate?</li>
+            <li><strong>Responsibilities:</strong> What would you actually be doing?</li>
+            <li><strong>Time commitment:</strong> Does the schedule work for you?</li>
+            <li><strong>Organization:</strong> Does it have an official website and clear contact information?</li>
+            <li><strong>Supervision:</strong> Is there an identifiable person responsible for volunteers?</li>
+            <li><strong>Safety:</strong> Are the organization's requirements and safeguarding policies clear?</li>
+            </ul>
+                <div class="callout"><p>Be careful with unfamiliar organizations that request unexpected payments or sensitive personal information. Ask a parent, guardian, or trusted adult to help review opportunities when needed.</p></div>
+                <h3>Quick check!</h3>
+                <p>Imagine you find a virtual volunteering opportunity that sounds interesting, but the organization doesn't explain what volunteers do or who supervises them. What should you do?</p>
+                <div class="choices">
+                    <button type="button" class="choice" data-why="Not yet. You don't know what you would be doing or who is responsible for volunteers.">A. Sign up immediately.</button>
+                    <button type="button" class="choice" data-right data-why="Correct! Find out what volunteers do and who supervises them before you commit.">B. Research the organization and ask for more information.</button>
+                    <button type="button" class="choice" data-why="Be careful. Don't share personal information with an organization you can't verify yet.">C. Share your personal information to learn more.</button>
+                </div>
+                <p class="explain" id="explain" aria-live="polite"></p>
+            </section>
+
+            <section id="step5">
+                <h2><span class="num">5</span>Save your favorites!</h2>
+                <p>Now that you've explored different opportunities, it's time to put together a shortlist. Try to find three organizations or opportunities that interest you.</p>
+                <h3>Your turn!</h3>
+                <p>Add three organizations you'd like to learn more about.</p>
+                <details class="opp" open>
+                    <summary>Opportunity 1<span class="opp-name" data-summary="1"></span></summary>
+                    <div class="fields">
+                        <label>Organization name<input type="text" data-field="1-name" placeholder="Name" autocomplete="off"></label>
+                        <label>Website<input type="text" data-field="1-site" placeholder="https://" autocomplete="off"></label>
+                        <label>Cause area<input type="text" data-field="1-cause" placeholder="e.g. Environment" autocomplete="off"></label>
+                        <label>Local, national, or international<select data-field="1-level"><option value="">Choose one</option><option>Local</option><option>National</option><option>International</option></select></label>
+                        <label>Volunteer opportunity<input type="text" data-field="1-role" placeholder="What you would do" autocomplete="off"></label>
+                        <label>Age requirements<input type="text" data-field="1-age" placeholder="e.g. 14+" autocomplete="off"></label>
+                        <label>Application or information link<input type="text" data-field="1-link" placeholder="https://" autocomplete="off"></label>
+                        <label class="wide">Notes<textarea data-field="1-notes" rows="2" placeholder="Anything to remember"></textarea></label>
+                    </div>
+                </details>
+                <details class="opp">
+                    <summary>Opportunity 2<span class="opp-name" data-summary="2"></span></summary>
+                    <div class="fields">
+                        <label>Organization name<input type="text" data-field="2-name" placeholder="Name" autocomplete="off"></label>
+                        <label>Website<input type="text" data-field="2-site" placeholder="https://" autocomplete="off"></label>
+                        <label>Cause area<input type="text" data-field="2-cause" placeholder="e.g. Environment" autocomplete="off"></label>
+                        <label>Local, national, or international<select data-field="2-level"><option value="">Choose one</option><option>Local</option><option>National</option><option>International</option></select></label>
+                        <label>Volunteer opportunity<input type="text" data-field="2-role" placeholder="What you would do" autocomplete="off"></label>
+                        <label>Age requirements<input type="text" data-field="2-age" placeholder="e.g. 14+" autocomplete="off"></label>
+                        <label>Application or information link<input type="text" data-field="2-link" placeholder="https://" autocomplete="off"></label>
+                        <label class="wide">Notes<textarea data-field="2-notes" rows="2" placeholder="Anything to remember"></textarea></label>
+                    </div>
+                </details>
+                <details class="opp">
+                    <summary>Opportunity 3<span class="opp-name" data-summary="3"></span></summary>
+                    <div class="fields">
+                        <label>Organization name<input type="text" data-field="3-name" placeholder="Name" autocomplete="off"></label>
+                        <label>Website<input type="text" data-field="3-site" placeholder="https://" autocomplete="off"></label>
+                        <label>Cause area<input type="text" data-field="3-cause" placeholder="e.g. Environment" autocomplete="off"></label>
+                        <label>Local, national, or international<select data-field="3-level"><option value="">Choose one</option><option>Local</option><option>National</option><option>International</option></select></label>
+                        <label>Volunteer opportunity<input type="text" data-field="3-role" placeholder="What you would do" autocomplete="off"></label>
+                        <label>Age requirements<input type="text" data-field="3-age" placeholder="e.g. 14+" autocomplete="off"></label>
+                        <label>Application or information link<input type="text" data-field="3-link" placeholder="https://" autocomplete="off"></label>
+                        <label class="wide">Notes<textarea data-field="3-notes" rows="2" placeholder="Anything to remember"></textarea></label>
+                    </div>
+                </details>
+                <div class="actions">
+                    <button type="button" class="btn-action" id="printList">Print or save as PDF</button>
+                    <span>Saves automatically, on this device only.</span>
+                </div>
+            </section>
+
+            <div class="outro">
+                <h2>You're ready to start exploring!</h2>
+                <p>Finding an opportunity is the first step toward making a difference. Don't worry about finding the perfect organization right away. Explore different causes, learn about the work other people are doing, and see where you might fit in.</p>
+                <p>Remember, meaningful change doesn't always start with something big. Sometimes it starts with one organization, one opportunity, or one small contribution.</p>
+                <p>Keep exploring, and don't forget to check out <a href="index.html">Cause Connect Hub</a> to discover what other young people are working on!</p>
+                <p class="sign">Cause Connect Hub: Empowering youth to connect, discover, and create change.</p>
+                <div class="next">
+                    <p class="scrawl">coming out soon!</p>
+                    <p><strong>Guide 02: Getting Started with Volunteering</strong></p>
+                    <a class="btn-action" href="resource.html">Back to Resource Hub</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const store = {
+            get(k, f) { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+        };
+
+        // Step 1: causes
+        const causes = [...document.querySelectorAll('.cause')];
+        const picked = new Set(store.get('cch_guide1_causes', []));
+        const genCause = document.getElementById('genCause');
+
+        function showCauses() {
+            causes.forEach(c => c.setAttribute('aria-pressed', picked.has(c.dataset.cause)));
+            const names = causes.map(c => c.dataset.cause).filter(n => picked.has(n));
+            document.getElementById('savedCauses').textContent = names.length ? 'Your interests: ' + names.join(', ') : '';
+            // the search generator lists your picks first
+            const current = genCause.value;
+            const rest = causes.map(c => c.dataset.cause).filter(n => !picked.has(n));
+            genCause.replaceChildren(new Option('Example searches', ''), ...[...names, ...rest].map(n => new Option(n, n)));
+            if (current) genCause.value = current;
+            showSearches();
+        }
+        causes.forEach(c => c.addEventListener('click', () => {
+            const name = c.dataset.cause;
+            picked.has(name) ? picked.delete(name) : picked.add(name);
+            store.set('cch_guide1_causes', [...picked]);
+            genCause.value = '';
+            showCauses();
+        }));
+
+        // Step 2: local, national, international
+        const levels = [...document.querySelectorAll('.level')];
+        levels.forEach(button => button.addEventListener('click', () => {
+            levels.forEach(b => {
+                const on = b === button;
+                b.setAttribute('aria-pressed', on);
+                document.getElementById('level-' + b.dataset.level).hidden = !on;
+            });
+        }));
+
+        // Step 3: search ideas
+        const starters = [
+            'Education volunteer opportunities for high school students.',
+            'Environmental nonprofits looking for student volunteers.',
+            'Virtual volunteering opportunities for teenagers.',
+            'Gender equality youth organizations.'
+        ];
+        function showSearches() {
+            const cause = genCause.value.toLowerCase().replace(' & ', ' and ');
+            const ideas = !cause ? starters : [
+                cause + ' volunteer opportunities for high school students',
+                cause + ' nonprofits looking for student volunteers near me',
+                'virtual ' + cause + ' volunteering for teenagers',
+                'youth-led ' + cause + ' organizations'
+            ].map(text => text.charAt(0).toUpperCase() + text.slice(1) + '.');
+            document.getElementById('genList').replaceChildren(...ideas.map(text => {
+                const li = document.createElement('li');
+                const span = document.createElement('span');
+                const button = document.createElement('button');
+                span.textContent = text;
+                button.type = 'button';
+                button.className = 'copy btn-secondary';
+                button.textContent = 'Copy';
+                li.append(span, button);
+                return li;
+            }));
+        }
+        genCause.addEventListener('change', showSearches);
+        document.addEventListener('click', event => {
+            const button = event.target.closest('.copy');
+            if (!button) return;
+            const done = label => { button.textContent = label; setTimeout(() => button.textContent = 'Copy', 1600); };
+            const text = button.previousElementSibling.textContent;
+            navigator.clipboard ? navigator.clipboard.writeText(text).then(() => done('Copied!'), () => done('Select to copy')) : done('Select to copy');
+        });
+
+        // Step 4: quick check
+        const answers = [...document.querySelectorAll('.choice')];
+        answers.forEach(answer => answer.addEventListener('click', () => {
+            answers.forEach(a => a.classList.remove('right', 'wrong'));
+            answer.classList.add('right' in answer.dataset ? 'right' : 'wrong');
+            document.getElementById('explain').textContent = answer.dataset.why;
+        }));
+
+        // Step 5: shortlist
+        const saved = store.get('cch_guide1_shortlist', {});
+        document.querySelectorAll('[data-field]').forEach(field => {
+            field.value = saved[field.dataset.field] || '';
+            field.addEventListener('input', () => {
+                saved[field.dataset.field] = field.value;
+                store.set('cch_guide1_shortlist', saved);
+            });
+        });
+        const opps = [...document.querySelectorAll('.opp')];
+        const showNames = () => document.querySelectorAll('[data-summary]').forEach(el => {
+            const name = saved[el.dataset.summary + '-name'];
+            el.textContent = name ? name : '';
+        });
+        document.querySelectorAll('[data-field$="-name"]').forEach(field => field.addEventListener('input', showNames));
+        showNames();
+        window.addEventListener('beforeprint', () => opps.forEach(o => o.open = true));
+        document.getElementById('printList').addEventListener('click', () => window.print());
+
+        // highlight the step you're reading
+        const links = [...document.querySelectorAll('.side li a')];
+        function markStep() {
+            let current = links[0];
+            links.forEach(link => { if (document.querySelector(link.hash).getBoundingClientRect().top < 220) current = link; });
+            links.forEach(link => link.classList.toggle('current', link === current));
+        }
+        addEventListener('scroll', markStep, { passive: true });
+        markStep();
+
+        showCauses();
+
+        // Menu and dark mode
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            isDark ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+    </script>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-logo-col">
+                <a href="index.html" class="footer-logo">Cause Connect <span>Hub</span></a>
+                <p class="footer-tagline">Where young minds connect and make a difference.</p>
+            </div>
+            <div class="footer-links-col">
+                <p class="footer-col-title">Pages</p>
+                <a href="index.html">Home</a>
+                <a href="explore.html">Find Extracurriculars</a>
+                <a href="award.html">Awards &amp; Scholarships</a>
+                <a href="resource.html">Resource Hub</a>
+                <a href="project.html">Add Your Project</a>
+            </div>
+            <div class="footer-contact-col">
+                <p class="footer-col-title">Connect</p>
+                <a href="mailto:causeconnecthub@gmail.com"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>causeconnecthub@gmail.com</a>
+                <a href="https://www.instagram.com/causeconnecthub/" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>@causeconnecthub</a>
+                <a href="https://www.causeconnecthub.com" target="_blank"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3 12a8.959 8.959 0 01.284-2.253"/></svg>causeconnecthub.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 Cause Connect Hub. Made with care for the next generation.</p></div>
+    </footer>
+    <style>
+        .site-footer { background: white; border-top: 1px solid #f0e6ff; margin-top: 80px; font-family: 'Outfit', sans-serif; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; padding: 56px 40px 40px; display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 48px; }
+        .footer-logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #1f1535; }
+        .footer-logo span { background: linear-gradient(135deg, #ff3399, #ff6633); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-tagline { color: #9ca3af; font-size: 0.88rem; margin-top: 10px; line-height: 1.5; }
+        .footer-col-title { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em; color: #c4b5d4; margin-bottom: 14px; }
+        .footer-links-col, .footer-contact-col { display: flex; flex-direction: column; gap: 10px; }
+        .footer-links-col a, .footer-contact-col a { color: #6b7280; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: color 0.15s; display: flex; align-items: center; gap: 7px; }
+        .footer-links-col a:hover, .footer-contact-col a:hover { color: #ff3399; }
+        .footer-bottom { border-top: 1px solid #f0e6ff; padding: 18px 40px; text-align: center; color: #c4b5d4; font-size: 0.8rem; }
+        [data-theme="dark"] .site-footer { background: #1c1929; border-color: #2e2848; }
+        [data-theme="dark"] .footer-logo { color: white; }
+        [data-theme="dark"] .footer-links-col a, [data-theme="dark"] .footer-contact-col a { color: #a78bbc; }
+        [data-theme="dark"] .footer-bottom { border-color: #2e2848; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px 28px; } .footer-bottom { padding: 16px 24px; } }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
+    <script src="smooth-scroll.js"></script>
+</body>
+</html>
