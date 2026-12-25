@@ -256,8 +256,8 @@
         .side li a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; color: var(--text-muted); font-weight: 700; font-size: 0.87rem; text-decoration: none; }
         .side li a:hover { color: var(--vibrant-orange); }
         .side li a.current { background: var(--pastel-bg); color: var(--primary-purple); }
-        /* hand-drawn step numbers, like the notes on the Resource Hub */
-        .num { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.35rem; line-height: 1; width: 32px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--vibrant-orange); border: 2px solid var(--vibrant-orange); border-radius: 52% 46% 55% 44% / 48% 56% 42% 54%; transform: rotate(-5deg); }
+        /* step numbers */
+        .num { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.9rem; width: 30px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--vibrant-orange); background: var(--pastel-bg); border-radius: 10px; }
         .side a.current .num { background: var(--vibrant-orange); color: white; }
         .sheet { background: white; border: 1px solid #f1f5f9; border-radius: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); padding: 12px 48px 40px; }
         .sheet section { padding: 34px 0; border-bottom: 1px solid #f1f5f9; scroll-margin-top: 100px; }
@@ -311,17 +311,35 @@
         .fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-weight: 500; resize: vertical; }
         .fields .wide { grid-column: 1 / -1; }
         .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 14px; }
+        .actions[hidden] { display: none; }
         .actions span { font-size: 0.82rem; color: var(--text-muted); }
         .outro { text-align: center; padding-top: 38px; }
         .outro h2 { justify-content: center; }
         .outro .sign { font-weight: 800; color: var(--primary-purple); margin-top: 18px; }
         .next { margin-top: 26px; padding-top: 22px; border-top: 2px dashed var(--pastel-border); }
-        .scrawl { font-family: 'Caveat', cursive; font-weight: 700; font-size: 1.7rem; color: var(--vibrant-pink) !important; transform: rotate(-3deg); margin: 0 !important; }
+        .soon-badge { display: inline-block; background: var(--pastel-bg); color: var(--vibrant-pink) !important; border-radius: 50px; padding: 2px 12px; font-size: 0.72rem !important; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
         [data-theme="dark"] :is(.sheet, select, input, textarea) { background: #1c1929; border-color: #2e2848; }
         [data-theme="dark"] :is(.sheet section, .cause, .level, .choice, .opp) { border-color: #2e2848; }
         [data-theme="dark"] :is(.cause[aria-pressed="true"], .level[aria-pressed="true"]) { border-color: var(--vibrant-orange); }
         [data-theme="dark"] .choice.right { background: #10291b; border-color: #16a34a; color: #86efac; }
         [data-theme="dark"] .choice.wrong { background: #2d1416; border-color: #dc2626; color: #fca5a5; }
+        .ideas { margin-top: 14px; padding: 18px 20px; border-radius: 18px; border: 2px dashed var(--pastel-border); }
+        .ideas h4 { font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-purple); margin: 10px 0 4px; font-size: 0.95rem; }
+        .ideas h4:first-child { margin-top: 0; }
+        .quiz, .flag { border: 2px solid #f1f5f9; border-radius: 18px; padding: 20px; }
+        .quiz .choices { margin-top: 10px; }
+        .quiz-step { font-size: 0.75rem !important; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vibrant-orange) !important; margin: 0 0 4px !important; }
+        .quiz strong { color: var(--primary-purple); font-family: 'Outfit', sans-serif; font-size: 1.1rem; }
+        .flag { margin-bottom: 10px; }
+        .flag .actions { margin-top: 4px; gap: 8px; }
+        .flag .picked { background: var(--vibrant-orange); color: white; border-color: var(--vibrant-orange); }
+        .track { height: 10px; border-radius: 10px; background: #f1f5f9; overflow: hidden; margin-top: 16px; }
+        .track div { height: 100%; width: 0; background: var(--hero-gradient); transition: width 0.4s; }
+        .days label { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px dashed var(--pastel-border); cursor: pointer; font-size: 0.93rem; color: var(--text-muted); }
+        .days input { width: 20px; height: 20px; accent-color: var(--vibrant-orange); flex-shrink: 0; margin-top: 2px; padding: 0; }
+        .days strong { display: block; color: var(--primary-purple); }
+        [data-theme="dark"] :is(.quiz, .flag, .ideas, .days label) { border-color: #2e2848; }
+        [data-theme="dark"] .track { background: #2e2848; }
         @media (max-width: 860px) {
             .layout { grid-template-columns: 1fr; gap: 18px; }
             .side { position: static; }
@@ -386,6 +404,7 @@
                 <li><a href="#step3"><span class="num">3</span>Where to search</a></li>
                 <li><a href="#step4"><span class="num">4</span>Find the right fit</a></li>
                 <li><a href="#step5"><span class="num">5</span>Save favorites</a></li>
+                <li><a href="#challenge"><span class="num">&#9733;</span>7-day challenge</a></li>
             </ol>
         </aside>
 
@@ -439,6 +458,11 @@
                     </button>
                 </div>
                 <p class="saved" id="savedCauses" aria-live="polite"></p>
+                <div class="ideas" id="ideas" aria-live="polite" hidden></div>
+
+                <h3>What kind of volunteer are you?</h3>
+                <p>Four quick questions. Your answers point you to the roles you'll probably enjoy most.</p>
+                <div class="quiz" id="quiz"></div>
                 <div class="callout"><p><strong>A little inspiration:</strong> Visit <a href="index.html">Cause Connect Hub</a> to explore organizations and youth-led initiatives. You might discover a cause or project you hadn't considered before!</p></div>
             </section>
 
@@ -497,6 +521,10 @@
             <li><strong>Safety:</strong> Are the organization's requirements and safeguarding policies clear?</li>
             </ul>
                 <div class="callout"><p>Be careful with unfamiliar organizations that request unexpected payments or sensitive personal information. Ask a parent, guardian, or trusted adult to help review opportunities when needed.</p></div>
+                <h3>Spot the red flags</h3>
+                <p>Read each one and decide: does it look good, or should you look closer?</p>
+                <div id="flags"></div>
+                <p class="explain" id="flagScore" aria-live="polite"></p>
                 <h3>Quick check!</h3>
                 <p>Imagine you find a virtual volunteering opportunity that sounds interesting, but the organization doesn't explain what volunteers do or who supervises them. What should you do?</p>
                 <div class="choices">
@@ -557,6 +585,17 @@
                 </div>
             </section>
 
+            <section id="challenge">
+                <h2><span class="num">&#9733;</span>Your 7-day volunteer challenge</h2>
+                <p>One small thing a day. By the end of the week you'll have reached out to a real organization.</p>
+                <div class="track" aria-hidden="true"><div id="trackFill"></div></div>
+                <p class="saved" id="trackText" aria-live="polite"></p>
+                <div class="days" id="days"></div>
+                <div class="actions" id="challengeDone" hidden>
+                    <button type="button" class="btn-action" id="shareChallenge">Share that you finished</button>
+                </div>
+            </section>
+
             <div class="outro">
                 <h2>You're ready to start exploring!</h2>
                 <p>Finding an opportunity is the first step toward making a difference. Don't worry about finding the perfect organization right away. Explore different causes, learn about the work other people are doing, and see where you might fit in.</p>
@@ -564,7 +603,7 @@
                 <p>Keep exploring, and don't forget to check out <a href="index.html">Cause Connect Hub</a> to discover what other young people are working on!</p>
                 <p class="sign">Cause Connect Hub: Empowering youth to connect, discover, and create change.</p>
                 <div class="next">
-                    <p class="scrawl">coming out soon!</p>
+                    <p class="soon-badge">Coming out soon</p>
                     <p><strong>Guide 02: Getting Started with Volunteering</strong></p>
                     <a class="btn-action" href="resource.html">Back to Resource Hub</a>
                 </div>
@@ -587,6 +626,7 @@
             causes.forEach(c => c.setAttribute('aria-pressed', picked.has(c.dataset.cause)));
             const names = causes.map(c => c.dataset.cause).filter(n => picked.has(n));
             document.getElementById('savedCauses').textContent = names.length ? 'Your interests: ' + names.join(', ') : '';
+            renderIdeas(names);
             // the search generator lists your picks first
             const current = genCause.value;
             const rest = causes.map(c => c.dataset.cause).filter(n => !picked.has(n));
@@ -601,6 +641,139 @@
             genCause.value = '';
             showCauses();
         }));
+
+        // Ideas matched to the causes picked in step 1
+        const causeIdeas = {
+            'Education & Literacy': ['Tutor a younger student through your library or school', 'Run a used-book drive for a classroom that asks for one', 'Make free study sheets for a subject you are good at'],
+            'Gender Equality': ['Collect period products for a shelter or school, after asking what they need', 'Help plan a career talk with women in fields students are curious about', 'Offer research or social media help to a youth group from home'],
+            'Environment & Sustainability': ['Join a park, beach, or river cleanup', 'With an adult\'s OK, record local plants and animals on iNaturalist to help researchers', 'Do a litter or recycling audit at your school and share the results'],
+            'Animal Welfare': ['Make the blankets or toys your local shelter asks for', 'Ask if a shelter near you has a reading-to-animals program', 'Run a pet food drive'],
+            'Health & Wellbeing': ['Make cards for seniors or patients through a local program', 'Help at a water station for a charity walk', 'Plan a wellbeing week with your school counselor'],
+            'Human Rights': ['Start a discussion club on one issue you want to understand', 'If you speak a second language, offer translation help to a nonprofit', 'Collect supplies for a refugee or immigrant support group'],
+            'Food Security': ['Sort donations at a food bank', 'Run a food drive built around a pantry\'s wish list', 'Help in a community garden'],
+            'Technology & Digital Access': ['With a family member\'s OK, teach phone or computer basics to older neighbors', 'Update a simple website for a small nonprofit', 'Map unmapped areas for aid groups with Missing Maps']
+        };
+        function renderIdeas(names) {
+            const box = document.getElementById('ideas');
+            box.hidden = !names.length;
+            box.replaceChildren(...names.flatMap(name => {
+                const title = document.createElement('h4');
+                const list = document.createElement('ul');
+                title.textContent = 'Ideas for ' + name;
+                list.append(...causeIdeas[name].map(idea => Object.assign(document.createElement('li'), { textContent: idea })));
+                return [title, list];
+            }));
+        }
+
+        // Sharing (phone share sheet, or copy the text)
+        const guideLink = 'https://www.causeconnecthub.com/guide-finding-volunteer-opportunities.html';
+        function share(button, text) {
+            const label = button.textContent;
+            if (navigator.share) return navigator.share({ text, url: guideLink }).catch(() => {});
+            const done = message => { button.textContent = message; setTimeout(() => button.textContent = label, 2000); };
+            navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + guideLink).then(() => done('Copied! Paste it anywhere'), () => done('Copy did not work')) : done('Copy did not work');
+        }
+
+        // "What kind of volunteer are you?"
+        const questions = [
+            ['A free Saturday opens up. What sounds best?', ['Planning something with a group', 'Helping one person get better at something', 'Building or designing something', 'Speaking up about an issue']],
+            ['In a group project, you usually...', ['Make the plan and keep everyone on track', 'Check that nobody is left behind', 'Make the slides, the poster, or the code', 'Present it to the class']],
+            ['Which would make you proudest?', ['An event that actually happened', 'Someone telling you that you helped', 'Something you made being used', 'Someone changing their mind']],
+            ['Pick a role.', ['Event lead', 'Tutor or buddy', 'Designer or web helper', 'Social media or outreach']]
+        ];
+        const types = [
+            ['The Organizer', 'You turn good ideas into real plans.', ['Run a food, book, or supply drive', 'Coordinate a cleanup day', 'Help a club plan its next event']],
+            ['The Mentor', 'You are patient, and people feel comfortable with you.', ['Tutor or read with younger students', 'Join a peer buddy program', 'Teach a skill at a community center']],
+            ['The Maker', 'You like making something people can use.', ['Design flyers for a nonprofit', 'Build or update a simple website', 'Put together care kits or cards']],
+            ['The Advocate', 'You help people pay attention to what matters.', ['Run a nonprofit awareness week at school', 'Write or record stories for a cause', 'Help with youth outreach']]
+        ];
+        const quiz = document.getElementById('quiz');
+        const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text || '' });
+        function button(className, text, onClick) {
+            const b = el('button', className, text);
+            b.type = 'button';
+            b.addEventListener('click', onClick);
+            return b;
+        }
+        function askQuestion(index, scores) {
+            if (index === questions.length) return showType(scores.indexOf(Math.max(...scores)));
+            const [text, options] = questions[index];
+            const choices = el('div', 'choices');
+            choices.append(...options.map((option, i) => button('choice', option, () => {
+                const next = [...scores];
+                next[i]++;
+                askQuestion(index + 1, next);
+            })));
+            quiz.replaceChildren(el('p', 'quiz-step', 'Question ' + (index + 1) + ' of ' + questions.length), el('strong', '', text), choices);
+        }
+        function showType(i) {
+            const [name, line, ideas] = types[i];
+            const list = el('ul', '');
+            list.append(...ideas.map(idea => el('li', '', idea)));
+            const actions = el('div', 'actions');
+            const shareButton = button('btn-action', 'Share my result', () => share(shareButton, 'I got "' + name + '" on the Cause Connect Hub volunteer quiz. What are you?'));
+            actions.append(shareButton, button('btn-secondary', 'Take it again', () => askQuestion(0, [0, 0, 0, 0])));
+            quiz.replaceChildren(el('p', 'quiz-step', 'You are...'), el('strong', '', name), el('p', '', line), list, actions);
+        }
+        askQuestion(0, [0, 0, 0, 0]);
+
+        // Spot the red flags
+        const flags = [
+            ['A food bank lists volunteer shifts, a minimum age with a parent form, and a coordinator\'s email.', true, 'Good sign: clear rules, supervision, and a real contact.'],
+            ['A "global volunteer program" asks you to pay $300 today to hold your spot and will not say what it covers.', false, 'Look closer. Some programs charge fees, but a trustworthy one explains them and does not rush you.'],
+            ['An account messages you, offering a "director" title if you send your home address and a photo of your ID.', false, 'Look closer. Do not send it. Show the message to a trusted adult.'],
+            ['A youth-led group names its founders, explains what volunteers do, and answers your questions.', true, 'Good sign. Still let a parent or guardian know before you join.']
+        ];
+        const results = [];
+        document.getElementById('flags').append(...flags.map(([text, good, why], n) => {
+            const card = el('div', 'flag');
+            const answer = el('p', 'explain');
+            const actions = el('div', 'actions');
+            const buttons = [['Looks good', true], ['Look closer', false]].map(([label, value]) => button('btn-secondary', label, event => {
+                buttons.forEach(b => b.classList.toggle('picked', b === event.target));
+                results[n] = value === good;
+                answer.textContent = (results[n] ? 'Yes! ' : 'Not quite. ') + why;
+                const done = results.filter(r => r !== undefined).length;
+                if (done === flags.length) document.getElementById('flagScore').textContent = 'You got ' + results.filter(Boolean).length + ' out of ' + flags.length + '.';
+            }));
+            actions.append(...buttons);
+            card.append(el('p', '', text), actions, answer);
+            return card;
+        }));
+
+        // 7-day challenge
+        const challenge = [
+            ['Pick two causes', 'Use Step 1 above.'],
+            ['Find three organizations', 'Try the websites and searches in Step 3.'],
+            ['Research your favorite', 'Run it through the checklist in Step 4.'],
+            ['Show a trusted adult', 'A parent, guardian, teacher, or counselor.'],
+            ['Write a short message', 'Say who you are, why you care, and when you are free.'],
+            ['Send it', 'This is the brave part.'],
+            ['Invite a friend', 'Volunteering is easier with company.']
+        ];
+        const doneDays = new Set(store.get('cch_guide1_challenge', []));
+        function updateTrack() {
+            document.getElementById('trackFill').style.width = (doneDays.size / challenge.length * 100) + '%';
+            document.getElementById('trackText').textContent = doneDays.size === challenge.length ? 'You did it! All 7 days done.' : doneDays.size + ' of ' + challenge.length + ' days done';
+            document.getElementById('challengeDone').hidden = doneDays.size !== challenge.length;
+        }
+        document.getElementById('days').append(...challenge.map(([title, detail], i) => {
+            const label = el('label', '');
+            const box = el('input', '');
+            const words = el('span', '');
+            box.type = 'checkbox';
+            box.checked = doneDays.has(i);
+            box.addEventListener('change', () => {
+                box.checked ? doneDays.add(i) : doneDays.delete(i);
+                store.set('cch_guide1_challenge', [...doneDays]);
+                updateTrack();
+            });
+            words.append(el('strong', '', 'Day ' + (i + 1) + ': ' + title), detail);
+            label.append(box, words);
+            return label;
+        }));
+        updateTrack();
+        document.getElementById('shareChallenge').addEventListener('click', event => share(event.target, 'I finished the Cause Connect Hub 7-day volunteer challenge. Your turn!'));
 
         // Step 2: local, national, international
         const levels = [...document.querySelectorAll('.level')];
