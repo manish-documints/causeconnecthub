@@ -427,6 +427,48 @@
             color: var(--primary-purple); font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; cursor: pointer;
         }
 
+        /* --- FIND MY MATCH CHAT --- */
+        .ai-fab { position: fixed; right: 20px; bottom: 20px; z-index: 1040; width: 62px; height: 62px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #f1f5f9; background: white; color: var(--vibrant-orange); font-size: 2rem; line-height: 1; cursor: pointer; box-shadow: 0 10px 28px rgba(74,15,102,0.22); transition: transform 0.2s; }
+        .ai-fab:hover { transform: scale(1.07); }
+        .ai-fab img { width: 42px; height: 42px; }
+        .ai-fab img[hidden], .ai-fab span[hidden] { display: none; }
+        .ai-panel { position: fixed; right: 20px; bottom: 92px; z-index: 1040; width: 370px; height: min(540px, calc(100vh - 190px)); height: min(540px, calc(100dvh - 190px)); display: flex; flex-direction: column; background: white; border: 1px solid #f1f5f9; border-radius: 24px; box-shadow: 0 20px 55px rgba(0,0,0,0.18); overflow: hidden; }
+        .ai-panel[hidden] { display: none; }
+        .ai-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid #f1f5f9; }
+        .ai-head strong { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--primary-purple); }
+        .ai-head button { border: none; background: transparent; color: #94a3b8; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+        .ai-log { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .ai-log > * { flex-shrink: 0; }
+        .ai-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .ai-bot { align-self: flex-start; background: #f8fafc; color: #475569; border-bottom-left-radius: 6px; }
+        .ai-user { align-self: flex-end; background: var(--vibrant-orange); color: white; border-bottom-right-radius: 6px; }
+        .ai-examples { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .ai-example { border: 1px solid var(--pastel-border); background: transparent; border-radius: 50px; padding: 6px 13px; font-size: 0.8rem; font-weight: 700; color: var(--vibrant-orange); cursor: pointer; text-align: left; }
+        .ai-example:hover { background: #fff0f6; }
+        .ai-result { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 2px solid #f1f5f9; border-radius: 16px; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+        .ai-result:hover { border-color: var(--vibrant-orange); }
+        .ai-result strong { font-family: 'Outfit', sans-serif; font-size: 0.95rem; color: var(--primary-purple); }
+        .ai-where { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+        .ai-desc { font-size: 0.78rem; line-height: 1.5; color: #64748b; }
+        .ai-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+        .ai-tags span { background: #fff0f6; color: var(--vibrant-pink); border-radius: 50px; padding: 1px 9px; font-size: 0.68rem; font-weight: 800; }
+        #aiForm { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid #f1f5f9; }
+        #aiInput { flex: 1; min-width: 0; border: 2px solid #f1f5f9; border-radius: 50px; padding: 10px 15px; font-size: 16px; background: white; color: inherit; outline: none; }
+        #aiInput:focus { border-color: var(--vibrant-orange); }
+        #aiForm button { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--vibrant-orange); color: white; font-size: 1.2rem; cursor: pointer; }
+        #aiForm button:disabled { opacity: 0.5; cursor: progress; }
+        .ai-note { font-size: 0.66rem; color: #94a3b8; text-align: center; padding: 0 12px 9px; }
+        [data-theme="dark"] .ai-panel { background: #1c1929; border-color: #2e2848; }
+        [data-theme="dark"] :is(.ai-head, #aiForm, #aiInput, .ai-result, .ai-example) { border-color: #2e2848; }
+        [data-theme="dark"] #aiInput { background: #1c1929; }
+        [data-theme="dark"] .ai-bot { background: #2a2540; color: #cbd5e1; }
+        [data-theme="dark"] :is(.ai-head strong, .ai-result strong) { color: #c9a7ff; }
+        [data-theme="dark"] :is(.ai-tags span, .ai-example:hover) { background: #2a1520; }
+        @media (max-width: 500px) {
+            .ai-fab { right: 14px; bottom: 14px; }
+            .ai-panel { left: 10px; right: 10px; bottom: 84px; width: auto; height: calc(100vh - 180px); height: calc(100dvh - 180px); }
+        }
+
         /* --- CARDS --- */
         .content-wrap { max-width: 1300px; margin: 0 auto; padding: 0 20px 100px; box-sizing: border-box; width: 100%; }
         .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 25px; }
@@ -477,6 +519,12 @@
             display: inline-flex; font-size: 0.65rem; font-weight: 700; padding: 4px 10px; 
             border-radius: 8px; background-color: var(--soft-lavender); color: var(--primary-purple);
             border: 1px solid #e9e3ff;
+        }
+
+        .subject-label[hidden] { display: none; }
+        .more-label {
+            display: inline-flex; font-size: 0.65rem; font-weight: 800; padding: 4px 10px;
+            border-radius: 8px; color: var(--vibrant-pink); border: 1px dashed var(--vibrant-pink);
         }
 
         .card-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 10px 0 20px; flex-grow: 1; }
@@ -924,6 +972,162 @@
     <p class="card-desc">Project EquiFlow is a <span style="font-variant-ligatures:none; font-feature-settings:'liga' 0, 'clig' 0, 'calt' 0;">501(c)(3)</span> dedicated to addressing educational and socioeconomic inequities affecting underrepresented rural and ethnic communities, gender-marginalized groups, and low-income students. Now they're launching a chapter program, open to anyone, no matter your age or where you're from. Start a chapter in your own community, lead local projects, and help build a movement for equity.</p>
     <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Chapter founders and leaders (any age, anywhere)</span></div>
     <div class="btn-group"><a href="https://docs.google.com/forms/d/e/1FAIpQLScbBhv7uynJeBvJpjWCAxSYaO8cWOHSr9zPW0vVy7gR94PcDA/viewform?usp=header" class="btn-apply">Apply Now</a><a href="https://www.instagram.com/projectequiflow/" class="btn-insta"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.8.196 1.412.39 1.914.247.525.567.973.923 1.417.444.356.892.676 1.417.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.765-.893.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></div>
+</div>
+
+              <!-- 127. Affinity Prep / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Education Access, Youth Empowerment" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Education Access</div> <div class="subject-label">Youth Empowerment</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Affinity Prep</h3>
+    <p class="meta-text mt-2">Remote · United States</p>
+    <p class="card-desc">Affinity Prep is a free college planning website for high school students. It keeps your college list, deadlines, essays, test scores, and GPA in one place, and helps you search 200+ summer programs, competitions, and research opportunities. We built it so first-generation students and students with busy counselors get the same head start. Our goal now is to reach more students and improve the site with their feedback.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Users and followers: high school students to try the free website and send us feedback, and to follow @affinityprep on Instagram and TikTok.</span></div>
+    <div class="btn-group"><a href="https://www.affinityprep.com" class="btn-apply">Learn More</a><a href="https://www.instagram.com/affinityprep/" class="btn-insta"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.8.196 1.412.39 1.914.247.525.567.973.923 1.417.444.356.892.676 1.417.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.765-.893.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></div>
+</div>
+
+              <!-- 126. Empathy in Medicine Initiative / Non-Profit -->
+<div class="project-card" data-type="Non-Profit" data-subject="Pre-med, Community Support" data-location="Both">
+    <div class="pill-container">
+        <div class="program-label label-Non-Profit">Non-Profit</div>
+        <div class="subject-label">Pre-med</div> <div class="subject-label">Community Support</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Empathy in Medicine Initiative (EIMI)</h3>
+    <p class="meta-text mt-2">In-person &amp; Online · New York</p>
+    <p class="card-desc">Empathy in Medicine Initiative teaches students how to talk with patients so they feel heard, and helps them share those skills with others. Volunteers take a free 20-minute course with a certificate, then do one small assignment a month, from home or at school. No experience is needed. Our goal this winter is to welcome new volunteers and start more school chapters around the world.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Student volunteers (ambassadors) and chapter leads</span></div>
+    <div class="btn-group"><a href="https://empathyinmedicine.org/Apply?utm_source=causeconnecthub&amp;utm_medium=listing&amp;utm_campaign=january" class="btn-apply">Apply Now</a></div>
+</div>
+
+              <!-- 125. SetuAI / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="STEM, Education Access, Youth Empowerment" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">STEM</div> <div class="subject-label">Education Access</div> <div class="subject-label">Youth Empowerment</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">SetuAI</h3>
+    <p class="meta-text mt-2">Remote · Pennsylvania</p>
+    <p class="card-desc">SetuAI is an international, student-driven community organization building a more AI-literate future. We make artificial intelligence education accessible to students and underserved communities around the world, particularly in rural and underrepresented regions of India, through AI textbooks, structured curriculum, workshops, and technology initiatives. We are building a global community of students, educators, researchers, and volunteers.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Chapter leaders, ambassadors, developers, designers, AI researchers, curriculum and content writers, workshop instructors, social media and outreach.</span></div>
+    <div class="btn-group"><a href="https://setuai.org" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 124. BussolaDiritti / Independent -->
+<div class="project-card" data-type="Independent" data-subject="Education Access, Equity & Rights" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Independent">Independent</div>
+        <div class="subject-label">Education Access</div> <div class="subject-label">Equity & Rights</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">BussolaDiritti</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">How do you prepare for a school inclusion meeting in Italy? BussolaDiritti helps students and families find the right questions to ask. Our independent Italian-language portal explains school support plans, lists the documents to take to appointments and offers a free CV builder. We aim to make the transition from school to work easier to navigate for people with disabilities.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Italian-speaking students and families who want to use our school guides, printable checklists and CV builder.</span></div>
+    <div class="btn-group"><a href="https://bussoladiritti.it/" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 123. Scorenaut / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Education Access" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Education Access</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Scorenaut</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">Scorenaut is a free SAT and ACT practice website for high school students. I'm 16 and I built it because good test prep costs too much for a lot of families. It has over 25,000 practice questions, explains why each trap answer is wrong, and lets students race a friend in 1v1 duels. Everything is free until July 1, 2027, with no card needed.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">High school students to use it and tell me what to fix</span></div>
+    <div class="btn-group"><a href="https://scorenaut.com" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 122. The Little Letters Club / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Art, Community Support" data-location="Both">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Art</div> <div class="subject-label">Community Support</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">The Little Letters Club (TLLC)</h3>
+    <p class="meta-text mt-2">In-person &amp; Online</p>
+    <p class="card-desc">The Little Letters Club is a youth-led community initiative building meaningful intergenerational connections through handwritten letters, creative workshops and acts of kindness. We are developing small, recurring letter circles where young volunteers and seniors can read, write and talk together in a supportive setting. Remote helpers can also contribute letters, translations and conversation prompts for upcoming supervised sessions.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Singapore-based volunteers aged 18+ for supervised letter circles (about 90 minutes per session, plus briefing), remote letter writers and translation helpers, and community hosts. Our first pilot circle is forming; dates and placements are to be confirmed.</span></div>
+    <div class="btn-group"><a href="https://www.youthforsustainablepolicy.org/across-generations" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 121. Social Issues Bubble / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Writing, Equity & Rights" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Writing</div> <div class="subject-label">Equity & Rights</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Social Issues Bubble (SIB°)</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">Social Issues Bubble is an independent, youth-led editorial collective exploring inequality, public policy, political economy, culture and systemic change. We make complex social issues accessible through essays, research briefs, editorial features, conversations and creative storytelling. Our international community welcomes thoughtful, evidence-informed perspectives and aims to empower young writers and researchers to engage in informed public dialogue.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Volunteer editorial writers and contributors; researchers, creatives and potential educational or editorial collaborators. Remote, unpaid voluntary participation with flexible commitments. Learn more via our website or email.</span></div>
+    <div class="btn-group"><a href="https://socialissuesbubble.org/" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 120. Youth for Sustainable Policy / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Environmental Science, Government/Politics" data-location="Both">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Environmental Science</div> <div class="subject-label">Government/Politics</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Youth for Sustainable Policy (YSP)</h3>
+    <p class="meta-text mt-2">In-person &amp; Online</p>
+    <p class="card-desc">Youth for Sustainable Policy is an international youth-led network dedicated to research, education and civic participation. We equip young people to understand public policy, analyse evidence and contribute to sustainable and equitable societies through policy research, competitions, youth-led initiatives, global chapters and the Global Ambassador Network. Our work connects local experiences with international perspectives on governance, sustainability and global affairs.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Young people interested in policy research, sustainability, global affairs and youth-led community projects; prospective ambassadors, collaborators and contributors. Visit our website to explore current programmes, eligibility and applications.</span></div>
+    <div class="btn-group"><a href="https://www.youthforsustainablepolicy.org/" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 119. BrainInk Magazine / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Psychology, Mental Health" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Psychology</div> <div class="subject-label">Mental Health</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">BrainInk Magazine</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">BrainInk Magazine is an independent, student-led publication exploring psychology, neuroscience, behavioural science and mental wellbeing. We bring together international writers, researchers, editors and creatives to make scientific knowledge accessible through evidence-informed articles, magazine issues and collaborative projects. Our MindLab research internship develops practical literature-review, academic writing and science communication skills through a structured, remote educational programme.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Volunteer research, editorial and creative contributors; academic collaborators and mentors. MindLab Cohort 01 waitlist open until 31 December 2026 (programme 11 January–7 February 2027; unpaid, remote, 5–8 hours/week; 18+ standard entry). See website for requirements.</span></div>
+    <div class="btn-group"><a href="https://braininkmagazine.com/mindlab" class="btn-apply">Learn More</a></div>
+</div>
+
+              <!-- 118. Project Q2 / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Education Access, Youth Empowerment" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Education Access</div> <div class="subject-label">Youth Empowerment</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Project Q2</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">Project Q2 is a student-run international initiative that helps students from underserved communities develop the skills, confidence and mindset to investigate meaningful questions. Through mentorship, collaboration and inquiry-driven learning, we introduce young people to research. Our programs have reached over 10,000 students. Next up is our free 72-Hour Research Hackathon for high school and undergraduate students, held online in February 2027.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Hackathon participants, student volunteers and team members</span></div>
+    <div class="btn-group"><a href="https://projectq2.com" class="btn-apply">Learn More</a><a href="https://www.instagram.com/project.q2org/" class="btn-insta"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.8.196 1.412.39 1.914.247.525.567.973.923 1.417.444.356.892.676 1.417.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.765-.893.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></div>
+</div>
+
+              <!-- 117. Across Mountains and Seas / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Education Access, Community Support" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Education Access</div> <div class="subject-label">Community Support</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">Across Mountains and Seas</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">Across Mountains and Seas is an independent volunteer project working with rural schools in China and Southeast Asia. Teachers help check which supplies are needed. Volunteers coordinate orders and track what reaches students. We share practical examples so student groups can plan their own supply drives, avoid double counting and protect children’s privacy.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Students, educators and volunteer groups who want to explore our examples and share the free school supply drive guide online.</span></div>
+    <div class="btn-group"><a href="https://lumenbridge.org/" class="btn-apply">Learn More</a><a href="https://www.instagram.com/acrossmountainsseas/" class="btn-insta"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.8.196 1.412.39 1.914.247.525.567.973.923 1.417.444.356.892.676 1.417.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.765-.893.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></div>
+</div>
+
+              <!-- 116. NexaShelf / Youth-led -->
+<div class="project-card" data-type="Youth-led" data-subject="Cybersecurity, Mathematics, Computer Science, Entrepreneurship, Global Affairs, Education Access, Community Support, Youth Empowerment, Design" data-location="Remote">
+    <div class="pill-container">
+        <div class="program-label label-Youth-led">Youth-led Project</div>
+        <div class="subject-label">Cybersecurity</div> <div class="subject-label">Mathematics</div> <div class="subject-label">Computer Science</div> <div class="subject-label">Entrepreneurship</div> <div class="subject-label">Global Affairs</div> <div class="subject-label">Education Access</div> <div class="subject-label">Community Support</div> <div class="subject-label">Youth Empowerment</div> <div class="subject-label">Design</div>
+    </div>
+    <h3 class="font-bold text-purple-900 text-xl leading-tight" style="font-family:'Outfit';">NexaShelf</h3>
+    <p class="meta-text mt-2">Remote</p>
+    <p class="card-desc">NexaShelf is a developing youth-led initiative with an international vision. We aim to advance education, innovation, research and youth development by creating opportunities to learn, build skills, collaborate and contribute meaningfully.</p>
+    <div class="card-info-box"><span class="box-label">Looking for:</span><span class="box-text">Volunteers, team members</span></div>
+    <div class="btn-group"><a href="https://forms.gle/6h7kwqmeWW58JMRi8" class="btn-apply">Apply Now</a><a href="https://www.instagram.com/nexashelf/" class="btn-insta"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04 1.8.196 1.412.39 1.914.247.525.567.973.923 1.417.444.356.892.676 1.417.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.765-.893.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></div>
 </div>
 
               <!-- 115. IJAC 2027 / Competition -->
@@ -2949,6 +3153,22 @@
             applyFilters();
         });
 
+        // Cards with long tag lists show three, then "+N more". The listing page shows them all.
+        function collapseTags(card) {
+            const labels = [...card.querySelectorAll('.subject-label')];
+            if (labels.length <= 4) return;
+            const chosen = label => activeFilters.tags.has(label.textContent.trim());
+            const shown = [...labels].sort((a, b) => chosen(b) - chosen(a)).slice(0, 3);
+            labels.forEach(label => label.hidden = !shown.includes(label));
+            if (!card.querySelector('.more-label')) {
+                const more = document.createElement('span');
+                more.className = 'more-label';
+                more.textContent = `+${labels.length - 3} more`;
+                card.querySelector('.pill-container').append(more);
+            }
+        }
+        document.querySelectorAll('.project-card').forEach(collapseTags);
+
         function applyFilters() {
             const cards = document.querySelectorAll('.project-card');
             const noResults = document.getElementById('noResults');
@@ -2961,7 +3181,8 @@
                     .concat([...card.querySelectorAll('.subject-label')].map(label => label.textContent))
                     .map(s => s.trim());
                 const location = card.dataset.location;
-                const text = card.innerText.toLowerCase();
+                const text = (card.innerText + ' ' + subjects.join(' ')).toLowerCase();
+                collapseTags(card);
 
                 const matchLoc = activeFilters.location === 'All' || location === activeFilters.location || (activeFilters.location === 'Remote' && location === 'Remote');
                 const matchKey = text.includes(activeFilters.keyword);
@@ -2998,7 +3219,10 @@
             const desc = el.querySelector('.card-desc')?.innerText || '';
             const location = el.querySelector('.meta-text')?.innerText || '';
             const looking = el.querySelector('.box-text')?.innerText || '';
-            const pillHTML = el.querySelector('.pill-container')?.innerHTML || '';
+            const pills = el.querySelector('.pill-container')?.cloneNode(true);
+            pills?.querySelectorAll('.more-label').forEach(more => more.remove());
+            pills?.querySelectorAll('[hidden]').forEach(label => label.hidden = false);
+            const pillHTML = pills?.innerHTML || '';
             const applyLink = el.querySelector('.btn-apply')?.href || '';
             const instaLink = el.querySelector('.btn-insta')?.href || '';
             return { name, desc, location, looking, pillHTML, applyLink, instaLink };
@@ -3290,6 +3514,29 @@
             .footer-bottom { padding: 16px 24px; }
         }
     </style>
+    <!-- FIND MY MATCH CHAT -->
+    <button type="button" class="ai-fab" id="aiToggle" aria-label="Find my match" title="Find my match" aria-expanded="false" aria-controls="aiPanel"><img src="favicon.png" alt=""><span aria-hidden="true" hidden>&times;</span></button>
+    <section class="ai-panel" id="aiPanel" aria-label="Find My Match chat" data-lenis-prevent hidden>
+        <div class="ai-head">
+            <strong>Find My Match</strong>
+            <button type="button" id="aiClose" aria-label="Close chat">&times;</button>
+        </div>
+        <div class="ai-log" id="aiLog" role="log" aria-live="polite">
+            <div class="ai-msg ai-bot">Hi! Tell me what you're into and I'll find opportunities for you.</div>
+            <div class="ai-examples">
+                <button type="button" class="ai-example">I like art and want to help my community</button>
+                <button type="button" class="ai-example">A free online coding competition</button>
+                <button type="button" class="ai-example">Volunteering with animals in Virginia</button>
+            </div>
+        </div>
+        <form id="aiForm">
+            <input type="text" id="aiInput" maxlength="200" autocomplete="off" aria-label="Your message" placeholder="e.g. I love biology">
+            <button type="submit" aria-label="Send">&#8593;</button>
+        </form>
+        <p class="ai-note">Free, and it runs on your device. First use downloads about 25 MB.</p>
+    </section>
+
+    <script src="ai-match.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
     <script src="smooth-scroll.js"></script>
 </body>
